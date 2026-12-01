@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">NewLife 3D — Una mano a medida, un antebrazo de catálogo</title>
+  <desc id="description">Dos propuestas de prótesis. Proyecto académico de Granada.</desc>
+  <defs>
+    <radialGradient id="glow">
+      <stop stop-color="#17495c"/>
+      <stop offset="1" stop-color="#06121e"/>
+    </radialGradient>
+  </defs>
+  <path fill="#06121e" d="M0 0h1200v630H0z"/>
+  <circle cx="1030" cy="270" r="470" fill="url(#glow)"/>
+  <g fill="none" stroke="#396479" stroke-width="2">
+    <circle cx="1030" cy="270" r="210"/>
+    <circle cx="1030" cy="270" r="150"/>
+    <path d="m1030 166 90 52v104l-90 52-90-52V218zM940 218l90 52 90-52m-90 52v104" stroke="#53e5ec" stroke-width="4"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="76" y="108" fill="#eaf8ff" font-size="34" font-weight="700">NewLife <tspan fill="#53e5ec">3D</tspan></text>
+    <text x="76" y="176" fill="#b6f5d0" font-size="18" letter-spacing="4">PROYECTO ACADÉMICO · GRANADA</text>
+    <g font-size="66" font-weight="700" letter-spacing="-2.5">
+      <text x="72" y="284" fill="#eaf8ff">Una mano a medida.</text>
+      <text x="72" y="370" fill="#53e5ec">Un antebrazo de catálogo.</text>
+    </g>
+    <g fill="#b5cbd6" font-size="27">
+      <text x="76" y="442">Dos propuestas de prótesis y un primer piloto.</text>
+    </g>
+    <path stroke="#396479" d="M76 536h1048"/>
+    <text x="76" y="579" fill="#9ab1c1" font-size="21">calebmartinc14.github.io/newlife/</text>
+  </g>
+</svg>

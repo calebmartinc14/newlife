@@ -4,6 +4,7 @@
   const menu = document.getElementById('menu');
   const links = document.getElementById('navlinks');
   const progress = document.getElementById('progress');
+  const header = menu.closest('header');
   const compact = matchMedia('(max-width: 1100px)');
   const navigation = [...links.querySelectorAll('a[href^="#"]')];
 
@@ -19,7 +20,20 @@
     menu.setAttribute('aria-expanded', String(open));
     menu.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
   });
-  navigation.forEach(link => link.addEventListener('click', () => closeMenu()));
+  navigation.forEach(link => link.addEventListener('click', () => {
+    // Move keyboard focus with the destination before hiding the mobile link.
+    if (compact.matches) {
+      const target = document.getElementById(link.hash.slice(1));
+      if (target) {
+        if (!target.hasAttribute('tabindex')) {
+          target.tabIndex = -1;
+          target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true });
+        }
+        target.focus({ preventScroll: true });
+      }
+    }
+    closeMenu();
+  }));
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && links.classList.contains('open')) {
       closeMenu(true);
@@ -38,12 +52,19 @@
   // Collapse navigation only after its controls have been wired up.
   document.documentElement.classList.add('nav-ready');
   menu.hidden = false;
+  // Text enlargement can wrap the header onto more than one row.
+  function updateHeaderHeight() {
+    document.documentElement.style.setProperty('--header-height', `${Math.ceil(header.getBoundingClientRect().height)}px`);
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(updateHeaderHeight).observe(header);
+  updateHeaderHeight();
 
   const sections = [...document.querySelectorAll('main section[id]')];
   function updateScroll() {
     const height = document.documentElement.scrollHeight - innerHeight;
     progress.style.width = `${height > 0 ? Math.min(100, scrollY / height * 100) : 0}%`;
-    const current = sections.filter(section => section.getBoundingClientRect().top <= 120).at(-1);
+    const threshold = Math.max(120, header.getBoundingClientRect().height + 20);
+    const current = sections.filter(section => section.getBoundingClientRect().top <= threshold).at(-1);
     navigation.forEach(link => {
       const active = current?.id === link.hash.slice(1);
       link.classList.toggle('active', active);

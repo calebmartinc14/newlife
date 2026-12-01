@@ -6,12 +6,14 @@ from pathlib import Path
 import os
 import re
 import shutil
+import struct
 import subprocess
 import sys
 from urllib.parse import unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1] / "dist"
+SITE_URL = "https://calebmartinc14.github.io/newlife/"
 
 
 class Page(HTMLParser):
@@ -26,6 +28,8 @@ class Page(HTMLParser):
         self.title = ""
         self.has_description = False
         self.has_viewport = False
+        self.metadata = {}
+        self.canonical = []
         self._in_title = False
         self._script = None
 
@@ -41,6 +45,9 @@ class Page(HTMLParser):
         if tag == "meta" and attrs.get("content", "").strip():
             self.has_description |= attrs.get("name") == "description"
             self.has_viewport |= attrs.get("name") == "viewport"
+            self.metadata[attrs.get("property") or attrs.get("name")] = attrs["content"]
+        if tag == "link" and "canonical" in attrs.get("rel", "").split():
+            self.canonical.append(attrs.get("href", ""))
         if tag == "img" and "alt" not in attrs:
             self.errors.append(f"line {line}: image is missing an alt attribute")
         if tag == "img" and not all(
@@ -117,6 +124,33 @@ def main():
         for identifier, count in Counter(page.ids).items():
             if count > 1:
                 errors.append(f"{path.relative_to(ROOT)}: duplicate ID {identifier!r}")
+
+    home = pages[ROOT / "index.html"]
+    if home.canonical != [SITE_URL] or home.metadata.get("og:url") != SITE_URL:
+        errors.append("index.html: canonical and og:url must match the published Pages URL")
+    for key in ("og:title", "og:description", "og:image:alt"):
+        if not home.metadata.get(key):
+            errors.append(f"index.html: missing {key}")
+    for twitter, og in (("title", "title"), ("description", "description"), ("image", "image"), ("image:alt", "image:alt")):
+        if not home.metadata.get(f"twitter:{twitter}") or home.metadata.get(f"twitter:{twitter}") != home.metadata.get(f"og:{og}"):
+            errors.append(f"index.html: twitter:{twitter} must match og:{og}")
+    if home.metadata.get("twitter:card") != "summary_large_image":
+        errors.append("index.html: expected a large-image sharing card")
+    image_url = home.metadata.get("og:image", "")
+    relative_image = image_url.removeprefix(SITE_URL)
+    image = ROOT / relative_image
+    if not image_url.startswith(SITE_URL) or not image.resolve().is_relative_to(ROOT) or not exact_file(image):
+        errors.append("index.html: og:image must point to an existing local asset at the published URL")
+    else:
+        header = image.read_bytes()[:24]
+        if len(header) != 24 or header[:8] != b"\x89PNG\r\n\x1a\n" or header[12:16] != b"IHDR":
+            errors.append("index.html: sharing image must be a PNG")
+        elif struct.unpack(">II", header[16:24]) != (1200, 630):
+            errors.append("index.html: sharing image must be 1200 x 630")
+    if any(home.metadata.get(key) != value for key, value in (
+        ("og:image:type", "image/png"), ("og:image:width", "1200"), ("og:image:height", "630"),
+    )):
+        errors.append("index.html: sharing image type/dimensions metadata is incorrect")
 
     references = 0
     for path, page in pages.items():

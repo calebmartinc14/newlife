@@ -15,6 +15,7 @@ from playwright.sync_api import expect, sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
+SLIDE_COUNT = 9
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -30,12 +31,12 @@ def settle_layout(page):
     page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
 
 
-def check_photo_frame(figure):
+def check_photo_frame(figure, ratio=1.5):
     image = figure.locator("img")
     box = image.bounding_box()
     caption = figure.locator("figcaption").bounding_box()
     frame = figure.bounding_box()
-    assert abs(box["width"] / box["height"] - 1.5) < 0.015, "Photo aspect ratio changed"
+    assert abs(box["width"] / box["height"] - ratio) < 0.015, "Photo aspect ratio changed"
     assert image.evaluate("image => getComputedStyle(image).objectFit === 'contain'"), "Photo is cropped"
     assert caption["y"] >= box["y"] + box["height"] - 1, "Caption overlaps its photo"
     assert caption["y"] + caption["height"] <= frame["y"] + frame["height"] + 1, "Caption is clipped"
@@ -84,11 +85,22 @@ def check_interactions(browser, url, screenshots):
     page.keyboard.press("Enter")
     expect(page.locator("main")).to_be_focused()
 
-    for image in page.locator("main img").all():
+    for image in page.locator("main .photo-visual img").all():
         image.scroll_into_view_if_needed()
         expect(image).to_have_js_property("complete", True)
         assert image.evaluate("image => image.naturalWidth > 0 && image.currentSrc.endsWith('.webp')")
     assert not any(request.endswith(".png") for request in requests), "Unexpected PNG transfer"
+    for diagram, width in zip(page.locator("#producto .concept-visual img").all(), (600, 720), strict=True):
+        diagram.scroll_into_view_if_needed()
+        expect(diagram).to_have_js_property("naturalWidth", width)
+    page.locator('.actions a[href="#guion"]').click()
+    expect(page.locator("#guion-title")).to_be_in_viewport()
+    question = page.locator("#guion summary").first
+    question.focus()
+    page.keyboard.press("Enter")
+    expect(page.locator("#guion details[open] p")).to_be_visible()
+    page.keyboard.press("Enter")
+    expect(page.locator("#guion details[open]")).to_have_count(0)
 
     for width, height in ((1440, 900), (1280, 720), (1024, 768), (768, 1024), (375, 812), (320, 640)):
         page.set_viewport_size({"width": width, "height": height})
@@ -107,7 +119,7 @@ def check_interactions(browser, url, screenshots):
             page.locator('#navlinks a[href="#proceso"]').click()
             expect(page.locator('#navlinks a[href="#proceso"]')).to_have_attribute("aria-current", "location")
             expect(page.locator("#navlinks")).to_be_hidden()
-        for i, figure in enumerate(page.locator("main figure").all()):
+        for i, figure in enumerate(page.locator("main .photo-visual").all()):
             figure.scroll_into_view_if_needed()
             check_photo_frame(figure)
             if screenshots and width in (1440, 375):
@@ -133,7 +145,7 @@ def check_interactions(browser, url, screenshots):
     page.keyboard.press("ArrowRight")
     expect(page.locator("#deck-select")).to_have_value("2")
     page.keyboard.press("End")
-    expect(page.locator("#deck-select")).to_have_value("10")
+    expect(page.locator("#deck-select")).to_have_value(str(SLIDE_COUNT - 1))
     expect(page.locator("#deck-next")).to_be_disabled()
     page.locator("#deck-exit").focus()
     page.keyboard.press("Home")
@@ -155,8 +167,8 @@ def check_interactions(browser, url, screenshots):
     expect(page.locator("#overview-title")).to_be_focused()
     expect(page.locator("#deck-select")).to_be_disabled()
     expect(page.locator("#deck-navigation")).to_be_hidden()
-    expect(page.locator(".overview-card")).to_have_count(11)
-    expect(page.locator(".overview-card img")).to_have_count(6)
+    expect(page.locator(".overview-card")).to_have_count(SLIDE_COUNT)
+    expect(page.locator(".overview-card img")).to_have_count(4)
     cards = page.locator(".overview-card")
     cards.first.focus()
     page.keyboard.press("ArrowRight")
@@ -176,21 +188,25 @@ def check_interactions(browser, url, screenshots):
     expect(page.locator("#deck-select")).to_have_value("2")
     print("PASS: overview thumbnails, card selection, keyboard navigation, and Escape return")
 
-    for width, height in ((1440, 900), (844, 390), (375, 812), (320, 640)):
+    for width, height in ((1440, 900), (1280, 720), (1024, 768), (844, 390), (375, 812), (320, 640)):
         page.set_viewport_size({"width": width, "height": height})
         settle_layout(page)
-        for i in range(11):
+        for i in range(SLIDE_COUNT):
             page.locator("#deck-select").select_option(str(i))
+            if i == 3:
+                expect(page.locator("#slide-4 canvas")).to_be_visible()
             settle_layout(page)
             slide = page.locator(f"#slide-{i + 1}")
             expect(slide).to_be_visible()
             assert slide.evaluate("element => element.scrollWidth <= element.clientWidth"), f"Slide {i + 1} overflows"
+            if width >= 1024:
+                assert slide.evaluate("el => el.scrollHeight <= el.clientHeight + 1"), f"Slide {i + 1} requires scrolling at {width}x{height}"
             assert slide.locator(".slide-kicker").evaluate(
                 "element => element.getBoundingClientRect().top >= element.closest('.deck-slide').getBoundingClientRect().top"
             ), f"Slide {i + 1} starts above its scroll area"
             expect(page.locator("#deck-source")).to_be_visible()
-            if slide.locator("img").count():
-                image = slide.locator("img")
+            if slide.locator(".slide-figure img").count():
+                image = slide.locator(".slide-figure img")
                 if width <= 800 and height >= 640:
                     image_box = image.bounding_box()
                     slide_box = slide.bounding_box()
@@ -201,23 +217,24 @@ def check_interactions(browser, url, screenshots):
                     assert image_box["y"] < intro_box["y"], "Photo is buried below slide text"
                 image.scroll_into_view_if_needed()
                 expect(image).to_have_js_property("complete", True)
-                assert image.evaluate("element => element.naturalWidth > 0 && element.currentSrc.endsWith('.webp')")
-                check_photo_frame(slide.locator("figure"))
+                extension = ".svg" if i == 0 else ".webp"
+                assert image.evaluate("(el, ext) => el.naturalWidth > 0 && el.currentSrc.endsWith(ext)", extension)
+                check_photo_frame(slide.locator("figure"), ratio=4 / 3 if i == 0 else 1.5)
         page.locator("#deck-overview-toggle").click()
         overview = page.locator("#deck-overview")
         assert overview.evaluate("element => element.scrollWidth <= element.clientWidth"), "Overview overflows"
-        expect(page.locator('.overview-card[aria-current="step"]')).to_have_attribute("data-slide-index", "10")
+        expect(page.locator('.overview-card[aria-current="step"]')).to_have_attribute("data-slide-index", str(SLIDE_COUNT - 1))
         for image in page.locator(".overview-card img").all():
             image.scroll_into_view_if_needed()
             expect(image).to_have_js_property("complete", True)
-            assert image.evaluate("element => element.naturalWidth > 0 && element.currentSrc.endsWith('.webp')")
+            assert image.evaluate("el => el.naturalWidth > 0 && el.currentSrc.endsWith(el.classList.contains('concept-image') ? '.svg' : '.webp')")
             box = image.bounding_box()
             assert abs(box["width"] / box["height"] - 1.5) < 0.015, "Thumbnail is cropped"
         if screenshots and width in (1440, 375):
             overview.evaluate("element => element.scrollTop = 0")
             settle_layout(page)
             page.screenshot(path=str(screenshots / f"newlife-overview-{width}.png"))
-        first_control = page.locator("#deck-exit" if width <= 680 else "#deck-fullscreen")
+        first_control = page.locator("#deck-fullscreen")
         first_control.focus()
         page.keyboard.press("Shift+Tab")
         expect(page.locator("#deck-overview-toggle")).to_be_focused()
@@ -225,12 +242,12 @@ def check_interactions(browser, url, screenshots):
         expect(first_control).to_be_focused()
         page.locator("#deck-overview-toggle").click()
         no_overflow(page)
-        print(f"PASS: all 11 slides at {width}x{height}")
+        print(f"PASS: all {SLIDE_COUNT} slides at {width}x{height}")
 
     if screenshots:
         page.locator("#deck-select").select_option("0")
         page.screenshot(path=str(screenshots / "newlife-slide-mobile.png"))
-    page.locator("#deck-select").select_option("3")
+    page.locator("#deck-select").select_option("4")
     page.locator("#deck-source").click()
     expect(page.locator("#presentation")).to_be_hidden()
     expect(page.locator("#proceso")).to_be_focused()
@@ -238,7 +255,7 @@ def check_interactions(browser, url, screenshots):
 
     # Touch-style gestures exercise the same handler as a horizontal swipe.
     page.locator("[data-present]").first.click()
-    page.locator("#deck-select").select_option("0")
+    expect(page.locator("#deck-select")).to_have_value("0")
     page.locator("#deck-stage").evaluate("""element => {
         const touch = (x, y) => new Touch({ identifier: 1, target: element, clientX: x, clientY: y });
         element.dispatchEvent(new TouchEvent('touchstart', { changedTouches: [touch(250, 150)] }));
@@ -268,6 +285,111 @@ def check_interactions(browser, url, screenshots):
     print("PASS: normal-motion reveal")
 
 
+def check_viewer(browser, url, screenshots):
+    context = browser.new_context(viewport={"width": 1280, "height": 720}, reduced_motion="reduce")
+    context.route("https://fonts.**/*", lambda route: route.abort())
+    page = context.new_page()
+    page.goto(url)
+    page.locator("#demo .viewer-load").click()
+    expect(page.locator("#demo canvas")).to_be_focused()
+    page.locator("[data-present]").first.click()
+    page.locator("#deck-select").select_option("3")
+    demo = page.locator("#slide-4")
+    canvas = demo.locator("canvas")
+    expect(canvas).to_be_visible()
+    expect(demo.locator(".viewer-preview")).to_be_hidden()
+    settle_layout(page)
+    if screenshots:
+        page.screenshot(path=str(screenshots / "newlife-demo-desktop.png"))
+    pixels = lambda: canvas.evaluate("el => el.toDataURL()")
+    start = pixels()
+    settle_layout(page)
+    assert pixels() == start, "Demo rotates without being started"
+    assert canvas.evaluate("el => el.getContext('2d').getImageData(0, 0, el.width, el.height).data.some((v, i) => i % 4 === 3 && v > 0)")
+    box = canvas.bounding_box()
+    x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+    page.mouse.move(x, y)
+    page.mouse.down()
+    page.mouse.move(x + 140, y + 42, steps=5)
+    page.mouse.up()
+    rotated = pixels()
+    assert rotated != start, "Dragging did not rotate the mesh"
+    page.mouse.wheel(0, -220)
+    page.wait_for_function("previous => document.querySelector('#slide-4 canvas').toDataURL() !== previous", arg=rotated)
+    zoomed = pixels()
+    page.keyboard.press("ArrowDown")
+    assert pixels() != zoomed, "Focused canvas did not tilt"
+    expect(page.locator("#deck-select")).to_have_value("3")
+    demo.get_by_role("button", name="Restablecer vista").click()
+    assert pixels() == start, "Reset did not restore the initial view"
+    spin = demo.get_by_role("button", name="Girar automáticamente")
+    spin.click()
+    expect(spin).to_have_attribute("aria-pressed", "true")
+    page.wait_for_function("previous => document.querySelector('#slide-4 canvas').toDataURL() !== previous", arg=start)
+    demo.get_by_role("button", name="Pausar").click()
+    stopped = pixels()
+    settle_layout(page)
+    assert pixels() == stopped, "Pause did not stop rotation"
+    spin.click()
+    expect(spin).to_have_attribute("aria-pressed", "true")
+    spin.click()
+    expect(spin).to_have_attribute("aria-pressed", "false")
+    spin.click()
+    page.locator("#deck-next").click()
+    page.locator("#deck-prev").click()
+    expect(spin).to_have_attribute("aria-pressed", "false")
+    canvas.focus()
+    page.keyboard.press("Escape")
+    expect(page.locator("#presentation")).to_be_hidden()
+    context.close()
+
+    context = browser.new_context(viewport={"width": 375, "height": 812}, is_mobile=True, has_touch=True, reduced_motion="reduce")
+    context.route("https://fonts.**/*", lambda route: route.abort())
+    page = context.new_page()
+    page.goto(url)
+    page.locator("[data-present]").first.tap()
+    page.locator("#deck-select").select_option("3")
+    canvas = page.locator("#slide-4 canvas")
+    expect(canvas).to_be_visible()
+    settle_layout(page)
+    if screenshots:
+        page.screenshot(path=str(screenshots / "newlife-demo-mobile.png"))
+    box = canvas.bounding_box()
+    x, y = int(box["x"] + box["width"] / 2), int(box["y"] + box["height"] / 2)
+    cdp = context.new_cdp_session(page)
+    touch = lambda kind, points: cdp.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": points})
+    start = pixels()
+    touch("touchStart", [{"x": x - 55, "y": y, "id": 1}])
+    touch("touchMove", [{"x": x + 55, "y": y + 16, "id": 1}])
+    touch("touchEnd", [])
+    rotated = pixels()
+    assert rotated != start, "Touch drag did not rotate the mesh"
+    touch("touchStart", [{"x": x - 20, "y": y, "id": 1}, {"x": x + 20, "y": y, "id": 2}])
+    touch("touchMove", [{"x": x - 52, "y": y, "id": 1}, {"x": x + 52, "y": y, "id": 2}])
+    touch("touchEnd", [])
+    assert pixels() != rotated, "Pinch did not zoom the mesh"
+    expect(page.locator("#deck-select")).to_have_value("3")
+    no_overflow(page)
+    context.close()
+    print("PASS: 3D viewer mouse, touch drag, pinch, keyboard, rotation, pause, reset, and deck isolation")
+
+    for blocked in ("hand-model.json", "hand-viewer.js"):
+        context = browser.new_context()
+        context.route(f"**/{blocked}", lambda route: route.abort())
+        page = context.new_page()
+        page.goto(url)
+        page.locator("[data-present]").first.click()
+        page.locator("#deck-select").select_option("3")
+        fallback = page.locator("#slide-4 .viewer-preview img")
+        expect(fallback).to_be_visible()
+        expect(fallback).to_have_js_property("naturalWidth", 720)
+        expect(page.locator("#slide-4 .viewer-status")).to_contain_text("Usa la imagen")
+        page.locator("#deck-next").click()
+        expect(page.locator("#deck-select")).to_have_value("4")
+        context.close()
+    print("PASS: 3D slide fallback if the mesh or viewer does not load")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--screenshots", type=Path)
@@ -285,6 +407,7 @@ def main():
             check_fallback(browser, url, blocked="presentation.js")
             check_fallback(browser, url, blocked="site.js")
             check_interactions(browser, url, args.screenshots)
+            check_viewer(browser, url, args.screenshots)
             browser.close()
     finally:
         server.shutdown()

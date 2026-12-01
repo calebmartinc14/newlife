@@ -43,6 +43,12 @@ The full-size WebP pair is 48.5% smaller than the JPEG pair; the 640-pixel pair 
 
 `python scripts/optimize_images.py` regenerates WebP variants from the JPEG working masters. Add `--download` to re-import the two verified source files before generating the variants. This checks the original checksums and resizes the photos without changing their attribution or license terms. The website's **Fuentes → Fotografías** section and the slide captions also provide credits and source/license links.
 
+## Original project diagrams and 3D demo
+
+`dist/assets/esquema-newlife.svg` is an original vector illustration created for the class presentation. Its exploded conceptual view distinguishes the made-to-measure area, removable shell, and replacement shell. It is not a technical drawing or a photograph of an existing product.
+
+`dist/assets/forearm-catalog.svg` illustrates the fictional AF-01 catalog reference and a separable terminal module. The original demonstration hand mesh (`dist/assets/hand-model.json`) and its static preview (`dist/assets/hand-preview.svg`) are generated together by `python scripts/build_hand_model.py`. They illustrate the concept and are not manufacturing or fitting files.
+
 ## Earlier conceptual artwork
 
 The earlier `prosthesis.png`, `workshop.png`, and their WebP derivatives were supplied or generated during the initial concept design. They are no longer referenced by the page or slides. Their AI generation service, prompt, creator, date, and reuse terms were not supplied.
@@ -50,6 +56,10 @@ The earlier `prosthesis.png`, `workshop.png`, and their WebP derivatives were su
 ## Logo and favicon
 
 `dist/assets/favicon.svg` adapts the inline SVG brand mark already supplied in the website. No separate creator or license was supplied for the original mark.
+
+## Social-sharing preview
+
+`dist/assets/social-preview.svg` is an original typographic/geometric composition created for this project on 2026-11-18 with AI coding assistance. It uses the site's colors and text, without reference photographs or the original logo. `social-preview.png` is its 1200×630 raster export for social platforms. It uses system sans-serif text, with no font files redistributed. Edit the SVG and run `python scripts/render_social_preview.py` with the optional Playwright/Chromium tooling installed to regenerate the PNG. Code and original artwork licensing still awaits the project owner's selection.
 
 ## Fonts and references
 

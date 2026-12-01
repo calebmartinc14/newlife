@@ -1,6 +1,6 @@
 # Project review
 
-Reviewed and improved on 2026-11-17. The original findings below describe the supplied baseline; the following status section records the implemented changes and verification.
+Initially reviewed and improved on 2026-11-17; follow-up improvements and publication status reviewed on 2026-11-18. The original findings below describe the supplied baseline; the following status sections record the implemented changes and verification.
 
 ## Short-term improvements completed
 
@@ -26,15 +26,28 @@ Reviewed and improved on 2026-11-17. The original findings below describe the su
 | `newlife-site/dist/presentation.css` | Presentation-only styles. |
 | `newlife-site/dist/assets/` | JPEG reference photos and responsive WebP variants, earlier unused conceptual artwork, and an SVG favicon. |
 | `newlife-site/.openai/hosting.json` | Static publish-directory setting and a project-specific hosting identifier. |
-| `source-docs/` | Empty. The class notes referenced by page number in the website are not included here. |
+| `source-docs/` | Assignment and class notes, supplied as PDFs beside the Git repository. |
 | `tools-temp/` | One-off page transformation scripts, library transfer/download tooling, 17 note images, transfer metadata, Python cache files, and a deployment archive. |
 
 The scripts in `tools-temp/` reflect earlier editing and transfer operations rather than a reproducible build pipeline. For example, `add_presentation.py` asserts that the presentation is absent before inserting it, so rerunning it against the current page fails. Use the editable files in `dist/` for ongoing development.
 
+## Follow-up improvements — 2026-11-18
+
+- Confirmed that the repository is public, GitHub Pages is live at https://calebmartinc14.github.io/newlife/, and the previously published commit passed GitHub-hosted checks and deployment.
+- Corrected the slide's premature claim of a complete market comparison, then added a dated, sourced comparison of Hero Arm, bebionic, and the NewLife concept. Added three research/evaluation references and linked sources in the corresponding slides. See `RESEARCH_NOTES.md` for what was reviewed and the limits of the evidence.
+- Added the absolute canonical URL, Open Graph URL/image metadata, Twitter/X cards, and an editable original sharing graphic with a 1200×630 PNG export. The static checker now validates these fields and the local image.
+- Reviewed accessibility using axe-core and Playwright in Chromium, Firefox, and WebKit. Fixed section-number and future-card contrast, footer-link distinction, enlarged-text overflow/menu height, and mobile navigation focus. Added an optional reusable audit script and a Chromium accessibility job step in CI. See `ACCESSIBILITY_REVIEW.md` for results and remaining manual checks.
+
+## Presentation and 3D demo follow-up — 2026-12-01
+
+- Reorganized the site around the two proposals: a made-to-measure hand and a catalog forearm, each with its own digital workflow and ordering model.
+- Reworked the deck into nine slides and a seven-minute investor rehearsal. It closes with a request for a pilot partner in Granada.
+- Added a browser-based hand model on the page and in the presentation, with mouse, touch, keyboard and on-screen controls, plus a static fallback. Added original illustrations for both proposals and refreshed the social-sharing preview.
+
 ## What is implemented
 
-- A responsive concept website about personalized hand prostheses, 3D printing, AI, IoT, cloud collaboration, circular production, and potential customers.
-- An integrated presentation dialog with 11 slides and multiple navigation methods.
+- A responsive concept website about a personalized hand, a catalog forearm, and the proposed digital workflows and technologies.
+- An integrated presentation dialog with nine slides and multiple navigation methods, including an interactive 3D model on slide 4.
 - Real-world reference photographs with creator/source/license credits and clear distinctions between the photographed initiatives and the conceptual NewLife proposal.
 - Relative local asset paths, Spanish language metadata, image descriptions, lazy loading on some images, and reduced-motion handling.
 - No application server, database, account system, CAD pipeline, AI model integration, sensor integration, or cloud design-management service is present.
@@ -104,17 +117,22 @@ The evidence in this section describes the initial version. Use the completed-st
 
 ## Remaining useful follow-ups
 
-1. Publish the prepared repository and enable GitHub Pages.
-2. Choose a code license and complete creator/generation/reuse details in `ASSET_CREDITS.md`.
-3. Add references for the emerging-technology research ideas and develop a dated market comparison. Keep shared page/slide wording aligned as it evolves.
-4. Once the public URL is known, add an absolute canonical URL and social-preview image URL.
-5. Review with a screen reader, contrast tooling, browser zoom, Firefox, and Safari. Consider offline fonts or a print/export view if classroom use calls for them.
+1. Choose a code license and complete the original logo/earlier-artwork creator and reuse details in `ASSET_CREDITS.md`.
+2. Complete real screen-reader, native-browser zoom, and actual Safari/iOS checks listed in `ACCESSIBILITY_REVIEW.md`; perform a measured performance/Core Web Vitals benchmark.
+3. Keep market claims, consultation dates, and page/slide wording aligned. A broader state-of-the-art review and full-text research review would be needed before making novelty claims or selecting a prototype mechanism.
+4. Consider offline fonts, a print/export view, and archiving unused legacy artwork if useful for classroom delivery.
 
 ## Validation scope
 
-`python scripts/check_site.py` checks static structure, image dimensions, local paths including `srcset`, fragment and ARIA targets, slide destinations, and JavaScript syntax. `python scripts/check_browser.py` exercises interactions in Chromium. Both are configured in GitHub Actions. These checks do not constitute a full accessibility audit or a measured Core Web Vitals benchmark.
+`python scripts/check_site.py` checks static structure, sharing metadata/image dimensions, local paths including `srcset`, fragment and ARIA targets, slide destinations, and JavaScript syntax. `python scripts/check_browser.py` exercises interactions in Chromium. `python scripts/check_accessibility.py --axe PATH_TO_AXE_MIN_JS` adds automated WCAG, keyboard, and reflow checks; it can also run Firefox and WebKit locally. All three are configured in GitHub Actions for Chromium/static validation. These checks do not constitute a full accessibility audit or a measured Core Web Vitals benchmark.
 
 ### Local results
+
+**2026-12-01 release:** static validation and Chromium interaction checks passed for the nine-slide version. The browser suite includes pointer, touch, and keyboard interaction with the 3D model and fallback testing. See `ACCESSIBILITY_REVIEW.md` for automated accessibility results and remaining manual checks.
+
+**Follow-up results, 2026-11-18:** static validation passed with 1 HTML page, 52 local references, and 2 JavaScript sources. The full Chromium interaction suite passed. axe reported no WCAG-tagged violations across the tested page/menu/comparison, all desktop slides, and overview in Chromium, Firefox, and WebKit. Keyboard, 320 CSS-pixel reflow, 200% text enlargement, enlarged-menu bounds, and mobile destination focus checks passed in all three engines. Remaining axe manual-review findings and measured palette contrasts are recorded in `ACCESSIBILITY_REVIEW.md`.
+
+**Earlier implementation results, 2026-11-17:**
 
 - The checker passed after the image-layout/overview update: 1 HTML page, 46 local references, and 2 JavaScript sources.
 - In-memory fault injection confirmed that the checker rejects missing assets, incorrect filename casing, missing fragment targets, duplicate IDs, images without an `alt` attribute, and invalid JavaScript.
@@ -124,4 +142,4 @@ The evidence in this section describes the initial version. Use the completed-st
 - Photo aspect ratios and caption boundaries were checked at all page sizes; mobile slide images were checked before scrolling. Overview previews, thumbnail loading, current-slide indication, card keyboard navigation, focus trapping, and Escape/selection return passed at desktop and mobile sizes.
 - Keyboard navigation, slide selection, focus trapping/restoration, fullscreen entry/exit, correct process-section return, and the swipe handler passed. Page and slide images selected WebP sources; no PNG requests occurred in the page-loading check.
 - Tests served the site under `/dist/` to exercise subpath-compatible relative URLs. Desktop/mobile screenshots were also inspected locally.
-- The four new public references were retrieved successfully during implementation. GitHub-hosted workflow execution remains to be exercised after publication.
+- The four initial public references were retrieved successfully during implementation. On 2026-11-18, GitHub confirmed successful static and Chromium checks for commit `ca699dc` ([validation run](https://github.com/calebmartinc14/newlife/actions/runs/44057451535)) and a successful Pages deployment of that commit ([deployment run](https://github.com/calebmartinc14/newlife/actions/runs/44057749079)). The public page was retrieved successfully.

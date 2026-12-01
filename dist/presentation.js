@@ -18,18 +18,35 @@
       licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
     },
   };
+  const handPreview = {
+    src: 'assets/hand-preview.svg',
+    alt: 'Maqueta de una mano con carcasa clara, juntas oscuras y pulgar lateral',
+    caption: 'Modelo conceptual de demostración · Maqueta propia de NewLife',
+  };
+  const sector = [['Open Bionics · Hero Arm', 'https://openbionics.com/hero-arm/'],
+    ['Ottobock · bebionic', 'https://www.ottobock.com/es-es/product/8E7----61161']];
   const slides = [
-    { section:'inicio', label:'Portada', kicker:'NewLife 3D · Proyecto de clase', title:'Diseñar <em>nuevas posibilidades.</em>', lead:'Una propuesta de prótesis de mano personalizadas, desde el diseño digital hasta el prototipo.', image:assets.hand, alt:'Hailey Dawson lanza una pelota de béisbol con una mano protésica impresa en 3D', points:['Personalización','Fabricación bajo demanda','Diseño con una mirada circular'], note:'NewLife es un proyecto conceptual. La fotografía documenta una iniciativa real e independiente.' },
-    { section:'idea', label:'La empresa y la necesidad', kicker:'01 · La empresa', title:'Cada persona, <em>un punto de partida.</em>', lead:'NewLife diseñaría y prototiparía piezas de prótesis de mano adaptadas a cada caso.', points:['Necesidad: geometrías y ajustes que puedan revisarse para una persona concreta.','Clientes posibles: ortopedias, centros especializados y equipos de investigación.','Destinatarios: personas que necesiten una solución protésica, mediante profesionales cualificados.'], callout:'La propuesta nace en Granada: colaboración cercana y diseño documentado.', note:'Cualquier aplicación clínica exigiría evaluación y las autorizaciones correspondientes.' },
-    { section:'producto', label:'El producto', kicker:'02 · Producto propuesto', title:'Una mano pensada <em>desde el ajuste.</em>', lead:'Un concepto de prótesis de mano con carcasas personalizadas y componentes sustituibles.', image:assets.hand, alt:'Hailey Dawson utiliza su mano impresa en 3D durante un primer lanzamiento en Oriole Park', points:['Adaptar medidas y geometría.','Revisar el modelo antes de volver a imprimir.','Estudiar el recambio de una pieza sin sustituir todo el conjunto.'], note:'Ventajas buscadas; el ajuste, la resistencia y la seguridad tendrían que comprobarse. La foto es una referencia externa.' },
-    { section:'proceso', label:'Cómo funcionaría', kicker:'02 · Del diseño al prototipo', title:'Un proceso en <em>cuatro pasos.</em>', lead:'Un recorrido de fabricación propuesto, con revisión humana en cada etapa.', steps:[['01','Escuchar y medir','Definir necesidades con un profesional.'],['02','Diseñar en 3D','Crear el modelo CAD y revisar variantes.'],['03','Imprimir','Preparar las capas y fabricar una pieza de prueba.'],['04','Ensayar y ajustar','Analizar las pruebas y documentar una nueva versión.']], callout:'Medidas → modelo digital → pieza física → revisión', note:'Los ensayos conectados mediante IoT apoyarían la revisión del prototipo.' },
-    { section:'tecnologia', label:'Tecnologías: impresión 3D e IA', kicker:'03 · Tecnologías habilitadoras · 1/2', title:'Del modelo a <em>la pieza.</em>', cards:[['3D','Impresión 3D','Fabricación de objetos capa a capa a partir de un modelo digital.','Imprimir una carcasa de prueba y fabricar solo esa pieza al cambiar sus medidas.'],['IA','Inteligencia artificial','Apoyo para comparar variantes de diseño con restricciones técnicas.','Proponer geometrías internas más ligeras; el equipo revisaría las opciones con simulaciones y ensayos.']], note:'Tecnologías del apartado 1 de los apuntes. La IA no certificaría la seguridad del diseño.' },
-    { section:'tecnologia', label:'Tecnologías: IoT y nube', kicker:'03 · Tecnologías habilitadoras · 2/2', title:'Medir, compartir <em>y mejorar.</em>', cards:[['IoT','Internet de las cosas','Sensores conectados a una aplicación para consultar mediciones.','Enviar datos de fuerza y ciclos de apertura del banco de pruebas a un panel.'],['CL','Computación en la nube','Almacenamiento y colaboración sobre versiones de los modelos.','Compartir la versión 02 con el centro colaborador y recoger observaciones antes de imprimir.']], note:'Acceso autorizado y protección de datos como medidas transversales.' },
-    { section:'sostenibilidad', label:'Sostenibilidad', kicker:'04 · Economía circular', title:'Fabricar lo necesario. <em>Reparar lo posible.</em>', lead:'Modelo elegido: producción JIT, bajo demanda. Se produciría tras definir el encargo, para limitar stock sin uso.', cards:[['01','Ecodiseño','Revisar el modelo digital y limitar soportes de impresión.','Comparar residuos y consumo por pieza para elegir mejoras.'],['02','Extensión de vida','Estudiar módulos sustituibles y recambios impresos.','Separar restos limpios por material y estudiar su recuperación en maquetas sin uso clínico.']], note:'La energía se mediría con IoT y registros en la nube. El beneficio ambiental tendría que comprobarse.' },
-    { section:'mercado', label:'Mercado y diferenciación', kicker:'05 · Nuevos mercados', title:'Un servicio que continúa <em>después del diseño.</em>', image:assets.workshop, alt:'Danny Letain muestra su brazo biónico junto al equipo de ingeniería de Simon Fraser University', points:['Nueva necesidad: gestionar versiones y cambios del modelo en el tiempo.','Servicio propuesto: archivo digital y preparación de recambios bajo demanda.','Clientes: ortopedias, centros especializados, formación e investigación.','Diferenciación buscada: colaboración cercana, diseño modular y trazabilidad.'], note:'Referencias de competencia: Open Bionics y Ottobock. La comparación completa está en la web; no son colaboradores de NewLife.' },
-    { section:'futuro', label:'Futuro: materiales avanzados', kicker:'06 · Tecnología emergente · 1/2', title:'Materiales con <em>nuevas posibilidades.</em>', lead:'Los materiales avanzados ofrecen propiedades específicas de resistencia, ligereza o respuesta al entorno.', points:['Propuesta: investigar un módulo de prueba con rigidez variable en zonas concretas.','Aplicación: comparar comportamientos sin fabricar una pieza completa para cada variante.','Ventaja buscada: explorar el equilibrio entre flexibilidad y soporte.'], callout:'Una línea de investigación, sujeta a ensayos de viabilidad y durabilidad.', note:'Apartado 5 de los apuntes. No se presenta como una solución desarrollada ni como una invención inédita.' },
-    { section:'futuro', label:'Futuro: micro y nanoelectrónica', kicker:'06 · Tecnología emergente · 2/2', title:'Componentes pequeños. <em>Más puntos de medida.</em>', lead:'La micro y nanoelectrónica permite miniaturizar sensores y componentes de procesamiento.', points:['Propuesta: integrar una matriz de microsensores en una carcasa de prueba.','Aplicación: registrar el reparto de cargas durante ensayos controlados.','Ventaja buscada: obtener mediciones en más puntos con menos volumen añadido.'], callout:'Los datos orientarían ajustes del prototipo, con supervisión del equipo.', note:'Hipótesis de investigación. Afirmar que su uso no es habitual requeriría un estudio específico del sector.' },
-    { section:'cierre', label:'Conclusión', kicker:'NewLife 3D · La idea en una frase', title:'Una prótesis empieza <em>con una persona.</em>', lead:'Diseño personalizado, fabricación digital y una mirada sostenible.', image:assets.workshop, alt:'Danny Letain con una prótesis de brazo y un equipo de ingeniería en el laboratorio', points:['Escuchar antes de diseñar.','Probar antes de aplicar.','Medir antes de afirmar mejoras.'], note:'Gracias por escuchar. NewLife 3D es una propuesta académica de empresa del futuro.' }
+    { section:'inicio', label:'Portada', kicker:'NewLife 3D · Granada · Empresa ficticia', title:'Una mano a medida. <em>Un antebrazo de catálogo.</em>', lead:'Dos propuestas académicas para diseñar, pedir y revisar piezas con un registro digital.', diagram:handPreview },
+    { section:'idea', label:'Problema', kicker:'01 · ¿Qué problema resolvemos?', title:'Adaptar una pieza. <em>Encontrar su recambio.</em>', points:['A medida: saber qué versión se revisó cuando cambia un ajuste.','En catálogo: identificar la configuración y su recambio compatible.','La persona la usa, el profesional decide el ajuste y el centro tramita el encargo.'], image:assets.hand, alt:'Hailey Dawson con una mano protésica impresa en 3D' },
+    { section:'producto', label:'Comparativa', kicker:'02 · ¿Qué ofrecemos?', title:'Dos líneas, <em>dos formas de pedir.</em>', columns:[
+      ['A / Mano personalizada', [['Quién encarga', 'Ortopedia o centro especializado.'], ['Qué se adapta', 'Geometría y ajuste a las medidas y necesidades de la persona.'], ['Cómo se pide', 'Encargo con medidas y revisión del CAD.'], ['Qué se cobraría', 'Diseño y prototipado.']]],
+      ['B / Antebrazo de catálogo', [['Quién encarga', 'Centro de salud u hospital.'], ['Qué se adapta', 'Referencia inicial con módulos reemplazables; ajuste profesional.'], ['Cómo se pide', 'Pedido digital por referencia y cantidad.'], ['Qué se cobraría', 'Unidades y recambios.']]],
+    ], note:'Propuestas académicas. El profesional cualificado seleccionaría la configuración y haría el ajuste final.' },
+    { section:'demo', label:'Demo 3D', kicker:'02 · Demo en directo', title:'Gira la mano. <em>Acércate a la carcasa.</em>', demo:true },
+    { section:'proceso', label:'Proceso digital', kicker:'03 · ¿Qué aporta la digitalización?', title:'Una versión <em>o una referencia.</em>', columns:[
+      ['A / Encargo personalizado', [['Medir y diseñar', 'El profesional toma medidas. El taller diseña en CAD y compara variantes con IA.'], ['Revisar y fabricar', 'Revisión en la nube e impresión 3D del prototipo.'], ['Evaluar', 'El banco IoT registra fuerza y ciclos. Si cambia el ajuste, se prueba la carcasa v02.']]],
+      ['B / Pedido de catálogo', [['Seleccionar y pedir', 'El profesional elige una referencia. El centro pide en el catálogo en la nube.'], ['Entregar y ajustar', 'NewLife registra el envío. El profesional realiza el ajuste final.'], ['Reponer', 'El centro pide el módulo compatible; NewLife registra el recambio.']]],
+    ] },
+    { section:'mercado', label:'Clientes e ingresos', kicker:'03 · Clientes y modelo de negocio', title:'¿Quién <em>pagaría y por qué?</em>', points:['Ortopedias: encargar diseño y prototipado sin tener que hacerlo todo en su taller.','Centros de salud y hospitales: pedir unidades y recambios por referencia.','La personalización ya existe. Falta saber si el registro de versiones y pedidos compensa frente al proveedor habitual.'], note:'Hipótesis de cobro: sin tarifas, demanda ni acuerdos validados.', sources:sector },
+    { section:'sostenibilidad', label:'Sostenibilidad', kicker:'03 · Economía circular', title:'Fabricar a demanda. <em>Sustituir por módulos.</em>', lead:'Prototipar tras el encargo y conservar los módulos que superen la revisión. Separar los restos limpios para maquetas o reciclaje cuando proceda.', columns:[
+      ['Residuos por prototipo', [['Medida', 'Gramos descartados, incluidos soportes e impresiones fallidas.']]],
+      ['Energía por pieza', [['Medida', 'kWh por pieza apta, contando los intentos necesarios.']]],
+    ], note:'Comparar con un proceso equivalente. No se han medido ahorros.' },
+    { section:'futuro', label:'Hoja de ruta', kicker:'04 · ¿Qué necesitamos validar?', title:'Primero el piloto. <em>Después, investigar.</em>', columns:[
+      ['Primera fase', [['Mano', 'Definir un caso y evaluar ajuste y resistencia en banco.'], ['Antebrazo', 'Contrastar selección, pedido y recambios con el flujo del centro.']]],
+      ['Investigación posterior', [['Materiales avanzados', 'Explorar un prototipo con rigidez variable por zonas.'], ['Microelectrónica', 'Estudiar microsensores para obtener un mapa de cargas.']]],
+    ], sources:[['Aksoy y Shea, 2020','https://doi.org/10.1002/adfm.202001597'],['Tee y colaboradores, 2015','https://europepmc.org/article/MED/26472906']] },
+    { section:'cierre', label:'Petición a los inversores', kicker:'04 · Petición a los inversores', title:'Ayudadnos a encontrar <em>un centro colaborador.</em>', lead:'En Granada, para dar el primer paso con las dos propuestas.', points:['Definir y evaluar el primer prototipo de mano en banco, sin uso en pacientes.','Contrastar si el catálogo de antebrazo encaja en la forma de seleccionar, pedir y reponer del centro.'], callout:'¿Con qué centro empezaríais y qué nos pediríais demostrar?' },
   ];
   const deck = document.getElementById('presentation');
   const stage = document.getElementById('deck-stage');
@@ -53,6 +70,7 @@
   let returnFocus = null;
   let returnScroll = 0;
   let touchStart = null;
+  let demoViewer;
   const background = [...document.querySelectorAll('body > :not(.deck):not(script)')];
   const inertState = new Map();
   const escape = value => String(value).replace(/[&<>"']/g, char => ({
@@ -70,6 +88,8 @@
   };
   const photoCredit = photo => `<a href="${photo.source}" target="_blank" rel="noopener noreferrer">${escape(photo.credit)}</a> ·
     <a href="${photo.licenseUrl}" target="_blank" rel="noopener noreferrer">${escape(photo.license)}</a>`;
+  const renderDiagram = (diagram, preview = false) => `<img class="concept-image" src="${diagram.src}"
+    width="720" height="540" alt="${preview ? '' : escape(diagram.alt)}" ${preview ? 'loading="lazy"' : ''} decoding="async">`;
 
   // Create only lightweight slide containers at startup. Images and content are
   // rendered when a slide is first visited, rather than during page loading.
@@ -78,6 +98,7 @@
     element.className = 'deck-slide';
     element.hidden = true;
     element.id = `slide-${i + 1}`;
+    element.tabIndex = 0;
     element.setAttribute('role', 'group');
     element.setAttribute('aria-roledescription', 'diapositiva');
     element.setAttribute('aria-label', `${i + 1} de ${slides.length}: ${slide.label}`);
@@ -88,8 +109,7 @@
 
   function renderOverview() {
     if (overviewGrid.childElementCount) return;
-    const photos = { inicio: assets.hand, idea: assets.workshop, producto: assets.hand,
-      proceso: assets.workshop, mercado: assets.workshop, cierre: assets.workshop };
+    const photos = { idea: assets.hand, mercado: assets.workshop };
     slides.forEach((slide, i) => {
       const item = document.createElement('li');
       const button = document.createElement('button');
@@ -98,9 +118,10 @@
       button.className = 'overview-card';
       button.dataset.slideIndex = String(i);
       button.setAttribute('aria-label', `Ir a la diapositiva ${i + 1}: ${slide.label}`);
-      const preview = photo
+      const diagram = slide.diagram || (slide.demo && handPreview);
+      const preview = diagram ? renderDiagram(diagram, true) : photo
         ? renderPhoto(photo, '', 'overview-picture', '(max-width: 600px) calc(100vw - 76px), (max-width: 1000px) 40vw, 360px', true)
-        : `<span class="overview-symbol" aria-hidden="true">${escape(slide.cards?.[0]?.[0] || String(i + 1).padStart(2, '0'))}</span>`;
+        : `<span class="overview-symbol" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>`;
       button.innerHTML = `<span class="overview-preview">${preview}</span>
         <span class="overview-card-copy"><span class="overview-number">${String(i + 1).padStart(2, '0')}</span>
         <span class="overview-label">${escape(slide.label)}</span></span>`;
@@ -114,6 +135,7 @@
   }
 
   function showOverview() {
+    demoViewer?.pause();
     renderOverview();
     touchStart = null;
     overviewOpen = true;
@@ -144,33 +166,41 @@
     const intro = (slide.lead ? `<p class="slide-lead">${escape(slide.lead)}</p>` : '')
       + (slide.points ? renderPoints(slide.points) : '');
 
-    if (slide.image) {
-      const photo = slide.image;
+    if (slide.demo) {
+      element.classList.add('demo-slide');
+      element.innerHTML = `${heading}<div data-hand-viewer>
+        <figure class="viewer-preview"><img src="${handPreview.src}" width="720" height="540" alt="${escape(handPreview.alt)}"><figcaption>${escape(handPreview.caption)}</figcaption></figure>
+        </div>`;
+      const root = element.querySelector('[data-hand-viewer]');
+      demoViewer = window.NewLifeHandViewer?.(root);
+      if (!demoViewer) root.insertAdjacentHTML('beforeend', '<p class="viewer-status">Visor no disponible. Usa la imagen para continuar.</p>');
+    } else if (slide.image || slide.diagram) {
+      const visual = slide.diagram
+        ? `${renderDiagram(slide.diagram)}<figcaption>${escape(slide.diagram.caption)}</figcaption>`
+        : `${renderPhoto(slide.image, slide.alt, 'slide-picture', '(max-width: 800px) calc(100vw - 72px), 650px')}
+          <figcaption>${escape(slide.image.caption)} ${photoCredit(slide.image)}.
+          Encuadre adaptado · Referencia externa a NewLife.</figcaption>`;
       element.innerHTML = `<div class="slide-split"><div class="slide-copy">${heading}<div class="slide-intro">${intro}</div></div>
-        <figure class="slide-figure">${renderPhoto(photo, slide.alt, 'slide-picture', '(max-width: 800px) calc(100vw - 72px), 650px')}
-        <figcaption>${escape(photo.caption)} ${photoCredit(photo)}.
-          Encuadre adaptado · Referencia externa a NewLife.</figcaption></figure></div>`;
+        <figure class="slide-figure">${visual}</figure></div>`;
     } else {
       element.innerHTML = heading + intro;
-      if (slide.cards) {
-        element.innerHTML += `<div class="slide-grid">${slide.cards.map(
-          ([code, title, definition, example]) => `<div class="slide-block">
-            <span class="slide-code">${escape(code)}</span><h3>${escape(title)}</h3>
-            <p>${escape(definition)}</p><p><strong>Ejemplo NewLife.</strong> ${escape(example)}</p></div>`,
-        ).join('')}</div>`;
-      }
-      if (slide.steps) {
-        element.innerHTML += `<div class="slide-steps">${slide.steps.map(
-          ([code, title, text]) => `<div class="slide-block"><span class="slide-code">${escape(code)}</span>
-            <h3>${escape(title)}</h3><p>${escape(text)}</p></div>`,
+      if (slide.columns) {
+        element.innerHTML += `<div class="slide-grid">${slide.columns.map(
+          ([title, rows]) => `<section class="slide-block"><h3>${escape(title)}</h3><dl>${rows.map(
+            ([key, text]) => `<div><dt>${escape(key)}</dt><dd>${escape(text)}</dd></div>`,
+          ).join('')}</dl></section>`,
         ).join('')}</div>`;
       }
     }
     if (slide.callout) element.innerHTML += `<div class="slide-callout">${escape(slide.callout)}</div>`;
     if (slide.note) element.innerHTML += `<p class="slide-note">${escape(slide.note)}</p>`;
+    if (slide.sources) element.innerHTML += `<p class="slide-note slide-references">Fuentes: ${slide.sources.map(
+      ([label, url]) => `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)}</a>`,
+    ).join(' · ')}.</p>`;
   }
 
   function show(value) {
+    demoViewer?.pause();
     const fromOverview = overviewOpen;
     overviewOpen = false;
     overview.hidden = true;
@@ -212,13 +242,15 @@
       inertState.set(element, element.inert);
       element.inert = true;
     });
-    show(index);
-    if (event.currentTarget.hasAttribute('data-overview')) showOverview();
+    const preview = event.currentTarget.hasAttribute('data-overview');
+    show(preview ? index : 0);
+    if (preview) showOverview();
     else exit.focus({ preventScroll: true });
   }
 
   async function close(section) {
     if (!opened) return;
+    demoViewer?.pause();
     opened = false;
     touchStart = null;
     if (document.fullscreenElement === deck) {
@@ -276,7 +308,7 @@
       return;
     }
     if (event.key === 'Tab') {
-      const focusables = [...deck.querySelectorAll('button:not(:disabled), select, a[href]')]
+      const focusables = [...deck.querySelectorAll('button:not(:disabled), select, a[href], [tabindex="0"]')]
         .filter(element => element.getClientRects().length && !element.hidden && !element.disabled);
       const first = focusables[0];
       const last = focusables.at(-1);
@@ -289,9 +321,11 @@
       }
       return;
     }
-    if (event.altKey || event.ctrlKey || event.metaKey
+    if (event.target.closest('[data-hand-viewer]') || event.altKey || event.ctrlKey || event.metaKey
       || event.target.matches('select, input, textarea, [contenteditable="true"]')) return;
     const key = event.key;
+    if (event.target === pages[index] && event.target.scrollHeight > event.target.clientHeight + 1
+      && ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', ' '].includes(key)) return;
     if (overviewOpen) {
       const card = event.target.closest('[data-slide-index]');
       if (card && ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(key)) {
@@ -317,12 +351,13 @@
     }
   });
   stage.addEventListener('touchstart', event => {
-    if (!opened || overviewOpen) return;
+    touchStart = null;
+    if (!opened || overviewOpen || event.target.closest('[data-hand-viewer]') || event.touches.length > 1) return;
     const touch = event.changedTouches[0];
     touchStart = { x: touch.clientX, y: touch.clientY };
   }, { passive: true });
   stage.addEventListener('touchend', event => {
-    if (!touchStart || overviewOpen || !opened) return;
+    if (!touchStart || overviewOpen || !opened || event.target.closest('[data-hand-viewer]')) return;
     const touch = event.changedTouches[0];
     const dx = touch.clientX - touchStart.x;
     const dy = touch.clientY - touchStart.y;

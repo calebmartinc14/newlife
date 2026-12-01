@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480">
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#7ebfae" stroke-opacity=".25"/></pattern>
+    <linearGradient id="shell" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#b5f5d0"/><stop offset="1" stop-color="#407969"/></linearGradient>
+  </defs>
+  <path fill="#0b2330" d="M0 0h720v480H0z"/><path fill="url(#grid)" d="M0 0h720v480H0z"/>
+  <g stroke="#b5f5d0" stroke-width="3" stroke-linejoin="round">
+    <path d="M102 203l57-43 221 32 64 30v42l-56 26-225 35-61-42z" fill="#194557"/>
+    <path d="M102 203l57-43 221 32 64 30-61 40-228 31-53-31z" fill="url(#shell)"/>
+    <path d="M163 184l206 30 32 12-32 18-199 29-32-19v-48z" fill="#264f58"/>
+    <ellipse cx="133" cy="242" rx="28" ry="43" fill="#4c8778" transform="rotate(8 133 242)"/>
+    <path d="M413 228l58-6 18 12v24l-18 11-55-2z" fill="#3a7066"/>
+    <path d="M491 243h39" fill="none" stroke-dasharray="5 6"/>
+    <path d="M546 223l42-8 34 16v28l-34 16-42-10z" fill="#8adcba"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-weight="700" font-size="23" fill="#e0fff0">
+    <path d="M260 180v-60" stroke="#b5f5d0" stroke-width="2"/><text x="220" y="104">Cuerpo</text>
+    <path d="M585 280v58" stroke="#b5f5d0" stroke-width="2"/><text x="364" y="372">Módulo reemplazable</text>
+    <rect x="32" y="34" width="110" height="44" rx="8" fill="#b5f5d0"/><text x="48" y="64" fill="#0b2330">AF–01</text>
+  </g>
+</svg>

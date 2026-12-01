@@ -29,9 +29,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
       - name: Install browser check tooling
         run: python -m pip install playwright==1.65.2
       - name: Install Chromium
         run: python -m playwright install --with-deps chromium
       - name: Check browser interactions
         run: python scripts/check_browser.py
+      - name: Install accessibility check tooling
+        run: npm install --prefix "$RUNNER_TEMP/newlife-a11y" --no-audit --no-fund axe-core@4.11.0
+      - name: Check accessibility and reflow
+        run: python scripts/check_accessibility.py --axe "$RUNNER_TEMP/newlife-a11y/node_modules/axe-core/axe.min.js"

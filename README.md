@@ -1,6 +1,6 @@
 # NewLife 3D
 
-A Spanish-language academic concept website exploring personalized hand prostheses, additive manufacturing, and circular design. It includes a scrolling website and an integrated **11-slide presentation**.
+A Spanish-language academic concept website about two prosthesis proposals in Granada: a made-to-measure hand and a catalog forearm. It includes a scrolling website, an interactive 3D demonstration, and an integrated **9-slide presentation**.
 
 The proposed AI, IoT, cloud, and manufacturing services are project concepts. The implemented software is the website and its presentation interface. Real photographs show independent prosthetics initiatives, with source and license credits; they do not depict NewLife clients or products.
 
@@ -8,12 +8,16 @@ The proposed AI, IoT, cloud, and manufacturing services are project concepts. Th
 
 - Responsive sections covering the idea, product, process, enabling technologies, sustainability, market, and future research.
 - Presentation mode with slide selection, arrow-key navigation, touch gestures, and optional fullscreen.
-- A visual **Vista general** overview with 11 selectable slide cards and six photo previews.
+- A visual **Vista general** overview with nine selectable slide cards and four previews (two reference photos and two model views).
+- The page and deck answer four questions about the problem, the proposals, digital workflows, and validation, closing with a request for a pilot partner. The **Guion de defensa** includes a seven-minute run of show and sample answers to investor-style questions.
+- The 3D hand can be rotated and zoomed with a mouse, touch, keyboard, or on-screen controls. The mesh loads on demand and a static image remains available if the viewer cannot load.
 - Presentation focus management, live slide announcements, and reduced-motion styles.
 - Responsive WebP photographs with JPEG fallbacks; slide images render on first visit.
-- Proportionate photo frames with separate captions; mobile slides show photographs immediately below their headings.
+- Proportionate photo and diagram frames with separate captions; mobile slides show visuals immediately below their headings.
 - Visible content and expanded navigation when JavaScript is unavailable.
 - Skip-to-content navigation, accessible active-section indicators, and public references.
+- A dated manufacturer comparison and research citations shared with the relevant slides.
+- Canonical and social-card metadata with an editable local sharing preview.
 - Static HTML, CSS, and JavaScript; no package installation or build step.
 
 ## Run locally
@@ -28,16 +32,18 @@ Open <http://localhost:8000>. Stop the server with `Ctrl+C`.
 
 The website uses Google Fonts over the network and falls back to system sans-serif fonts. All site images and scripts are local.
 
+The published URL is **https://calebmartinc14.github.io/newlife/**. Canonical, Open Graph, and Twitter/X metadata use this address and a local 1200×630 PNG preview. To update the preview, edit `dist/assets/social-preview.svg` and run `python scripts/render_social_preview.py` with the optional browser tooling below. If the hosting URL changes, update the metadata and `SITE_URL` in `scripts/check_site.py`.
+
 ### Presentation controls
 
-Click **Presentar** or **Presentar el proyecto** to open the slides. **Vista general** opens a visual slide overview; the same control is available next to the slide selector inside the presentation. Its photo previews reuse the credited reference photographs.
+Click **Presentar** or **Presentar el proyecto** to start from the cover. **Vista general** opens a visual slide overview with the most recently viewed slide marked; the same control is available inside the presentation. See **Guion de defensa** on the scrolling page to rehearse before starting. Leave the final **Petición a los inversores** slide visible to start the discussion.
 
 | Control | Action |
 | --- | --- |
 | Arrow keys / Page Up / Page Down in slide view | Previous or next slide |
 | Home / End in slide view | First or last slide |
 | Slide selector | Jump to a slide |
-| Vista general | Show all 11 slide cards, with photos on relevant topics |
+| Vista general | Show all nine slide cards and select any slide |
 | Arrow keys / Home / End on overview cards | Move focus between cards |
 | Enter on an overview card | Open that slide |
 | Volver / Esc in the overview | Resume the current slide |
@@ -47,6 +53,8 @@ Click **Presentar** or **Presentar el proyecto** to open the slides. **Vista gen
 
 Fullscreen depends on browser support. A browser may consume the first Escape press to leave fullscreen.
 
+On the page, choose **Abrir visor 3D** to load the model. The same viewer loads automatically on slide 4. With the model focused, use the arrow keys to rotate or tilt, `+`/`−` to zoom, and `0` to reset. Dragging or pinching over the model in the presentation does not advance the slide.
+
 ## Repository layout
 
 ```text
@@ -54,20 +62,21 @@ newlife-site/
 ├── .github/workflows/     # Automated checks and manual Pages deployment
 ├── .openai/hosting.json   # Existing project-specific hosting configuration
 ├── dist/                 # Editable website and deployment root
-│   ├── assets/           # Reference photos, responsive WebP copies, and SVG favicon
+│   ├── assets/           # Reference photos, diagrams, 3D mesh, and sharing preview
 │   ├── index.html        # Page content, references, and presentation shell
 │   ├── site.css          # Theme, page layout, navigation, and illustrations
 │   ├── site.js           # Navigation, scroll status, and optional reveal effects
 │   ├── presentation.css  # Presentation-only styles
-│   └── presentation.js   # Slide content and presentation behavior
+│   ├── presentation.js   # Slide content and presentation behavior
+│   └── hand-viewer.js    # Canvas renderer and interactive view controls
 ├── docs/                 # Project review and asset credits
 ├── scripts/              # Static/browser checks and optional image optimization
 └── CONTRIBUTING.md
 ```
 
-**`dist/` is the source of truth**, despite its conventional build-output name. Edit these files directly and keep them in Git. There is no separate source tree or generated build to regenerate them from.
+**`dist/` is the source of truth**, despite its conventional build-output name. Edit the site files directly and keep them in Git. No build is required to deploy; maintenance scripts regenerate individual assets when needed.
 
-The parent workspace also contains `source-docs/` (currently empty) and `tools-temp/` (one-off editing scripts, download/transfer helpers, note images, and a deployment archive). The Git repository starts at `newlife-site/`.
+The parent workspace contains `source-docs/` (the assignment and class notes in PDF) and `tools-temp/` (one-off editing scripts, download/transfer helpers, note images, and a deployment archive). The source PDFs are not published with the site. The Git repository starts at `newlife-site/`.
 
 ## Checks
 
@@ -77,7 +86,7 @@ Install Python **3.10+** and Node.js **24+**, then run:
 python scripts/check_site.py
 ```
 
-The checker verifies page metadata, unique IDs, image alternative text and dimensions, local assets (including `srcset`), fragment links, ARIA target references, slide-section destinations, and JavaScript syntax. It resolves local paths with exact filename casing for compatibility with GitHub Pages. It does not fetch external links.
+The checker verifies page metadata, canonical/sharing URLs, the sharing PNG's dimensions, unique IDs, image alternative text and dimensions, local assets (including `srcset`), fragment links, ARIA target references, slide-section destinations, and JavaScript syntax. It resolves local paths with exact filename casing for compatibility with GitHub Pages. It does not fetch external links.
 
 ### Browser checks
 
@@ -89,9 +98,9 @@ python -m playwright install chromium
 python scripts/check_browser.py
 ```
 
-The browser check starts and stops its own local preview server. It covers disabled/failed JavaScript, responsive navigation, WebP selection, natural photo proportions, caption separation, all 11 slides at desktop and mobile sizes, initial mobile-photo visibility, overview card navigation, keyboard controls, focus, fullscreen, and the swipe handler. It blocks remote font requests to exercise the system-font fallback. Use `--screenshots EXISTING_DIRECTORY` to save page, photo, slide, and overview screenshots.
+The browser check starts and stops its own local preview server. It covers disabled/failed JavaScript, responsive navigation, WebP selection, photo layout, all nine slides at desktop and mobile sizes, overview navigation, keyboard controls, focus, fullscreen, and swipes. It also checks 3D rotation, zoom, pause, reset, and fallback when the script or mesh fails to load. It blocks remote font requests to exercise the system-font fallback. Use `--screenshots EXISTING_DIRECTORY` to save page, slide, overview, and demo screenshots.
 
-GitHub Actions runs both static and browser checks on pushes and pull requests. See [CONTRIBUTING.md](CONTRIBUTING.md) for additional manual checks.
+GitHub Actions runs static, browser, and Chromium axe-core accessibility/reflow checks on pushes and pull requests. See [CONTRIBUTING.md](CONTRIBUTING.md) for the optional accessibility tooling, Firefox/WebKit commands, and additional manual checks. The latest review is in [ACCESSIBILITY_REVIEW.md](docs/ACCESSIBILITY_REVIEW.md).
 
 ## Image maintenance
 
@@ -105,6 +114,8 @@ python scripts/optimize_images.py
 This produces 640, 1024, and 1536-pixel-wide WebP copies. The current full-size pair totals **403,140 bytes**, compared with **782,963 bytes** for the JPEG pair: **48.5% smaller**. The 640-pixel pair totals about **88 KB**. Browsers select an appropriate variant using `<picture>` and `srcset`.
 
 To re-import the original licensed photographs and regenerate all variants, run `python scripts/optimize_images.py --download`. The import verifies source checksums and creates the 1536×1024 JPEG working masters. See [asset credits](docs/ASSET_CREDITS.md) for photo context, sources, licenses, and modification details.
+
+Run `python scripts/build_hand_model.py` after editing the original demo geometry to regenerate both `hand-model.json` and `hand-preview.svg`. Commit both assets together.
 
 ## GitHub repository
 
@@ -138,7 +149,7 @@ For other static hosts, set the publish directory to `dist` and leave the build 
 
 ## Project review and next steps
 
-See [the project review](docs/PROJECT_REVIEW.md) for the folder analysis, completed improvements, and remaining recommendations. Useful follow-ups include a full accessibility review, additional research references, and URL-specific sharing metadata after publication.
+See [the project review](docs/PROJECT_REVIEW.md) for the folder analysis, completed improvements, and remaining recommendations. [Research notes](docs/RESEARCH_NOTES.md) document the dated manufacturer comparison and research sources. Useful follow-ups include real screen-reader/native Safari testing, a performance benchmark, and the owner's licensing decision.
 
 ## Licensing
 

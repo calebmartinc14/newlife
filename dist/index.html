@@ -4,13 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#06121e">
-  <meta name="description" content="NewLife 3D: propuesta académica de diseño personalizado y fabricación aditiva de prótesis de mano.">
+  <meta name="description" content="NewLife 3D: dos propuestas académicas de Granada, una mano personalizada y un antebrazo de catálogo. Descubre el proceso digital, la demo 3D y el piloto.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="NewLife 3D">
-  <meta property="og:title" content="NewLife 3D — Diseñar nuevas posibilidades">
-  <meta property="og:description" content="Diseño personalizado, fabricación digital y una mirada circular. Explora el proyecto académico y su presentación.">
-  <title>NewLife 3D — Diseñar nuevas posibilidades</title>
+  <meta property="og:title" content="NewLife 3D — Una mano a medida, un antebrazo de catálogo">
+  <meta property="og:description" content="Dos propuestas académicas de Granada. Explora el proceso digital, la demo 3D y el piloto que proponemos a los inversores.">
+  <meta property="og:url" content="https://calebmartinc14.github.io/newlife/">
+  <meta property="og:image" content="https://calebmartinc14.github.io/newlife/assets/social-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NewLife 3D. Una mano a medida. Un antebrazo de catálogo. Proyecto académico de Granada.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NewLife 3D — Una mano a medida, un antebrazo de catálogo">
+  <meta name="twitter:description" content="Dos propuestas académicas de Granada. Explora el proceso digital, la demo 3D y el piloto que proponemos a los inversores.">
+  <meta name="twitter:image" content="https://calebmartinc14.github.io/newlife/assets/social-preview.png">
+  <meta name="twitter:image:alt" content="NewLife 3D. Una mano a medida. Un antebrazo de catálogo. Proyecto académico de Granada.">
+  <title>NewLife 3D — Una mano a medida, un antebrazo de catálogo</title>
+  <link rel="canonical" href="https://calebmartinc14.github.io/newlife/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,6 +30,7 @@
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="presentation.css">
   <script src="site.js" defer></script>
+  <script src="hand-viewer.js" defer></script>
   <script src="presentation.js" defer></script>
 </head>
 <body>
@@ -33,15 +46,12 @@
         <span>NewLife <b>3D</b></span>
       </a>
       <nav class="navlinks" id="navlinks" aria-label="Navegación principal">
-        <a href="#idea">La idea</a>
-        <a href="#producto">Producto</a>
-        <a href="#proceso">Proceso</a>
-        <a href="#tecnologia">Tecnología</a>
-        <a href="#sostenibilidad">Sostenibilidad</a>
+        <a href="#idea">Problema</a>
+        <a href="#producto">Propuestas</a>
+        <a href="#proceso">Digitalización</a>
         <a href="#mercado">Mercado</a>
-        <a href="#futuro">Futuro</a>
-        <a href="#fuentes">Fuentes</a>
-        <a href="#cierre" class="nav-cta">Conclusión ↗</a>
+        <a href="#cierre" class="nav-cta">Validación</a>
+        <a href="#guion">Guion</a>
       </nav>
       <div class="nav-actions">
         <button class="present-trigger" data-present type="button" aria-haspopup="dialog" aria-controls="presentation" hidden>▶ Presentar</button>
@@ -55,130 +65,104 @@
     <section class="hero" id="inicio">
       <div class="wrap hero-grid">
         <div data-reveal>
-          <span class="eyebrow">Proyecto académico · Empresa del futuro</span>
-          <h1>Diseñar<br><span>nuevas</span> posibilidades.</h1>
-          <p>NewLife 3D es una propuesta de diseño personalizado y fabricación aditiva de prótesis. Una idea que une tecnología, personas y una forma más consciente de producir.</p>
+          <span class="eyebrow">Granada · Empresa ficticia · Proyecto académico</span>
+          <h1>Una mano a medida.<br><span>Un antebrazo de catálogo.</span></h1>
+          <p>Dos propuestas de prótesis para dos formas de trabajar. NewLife 3D plantea cómo diseñar, pedir y revisar cada pieza con un registro digital que el centro pueda consultar.</p>
           <div class="actions">
             <button class="button primary present-trigger" data-present type="button" aria-haspopup="dialog" aria-controls="presentation" hidden>▶ Presentar el proyecto</button>
             <button class="button secondary" data-overview type="button" aria-haspopup="dialog" aria-controls="presentation" hidden>Vista general</button>
-            <a class="button secondary" href="#idea">Descubre la propuesta <span aria-hidden="true">↗</span></a>
-            <a class="button secondary" href="#producto">Ver el producto <span aria-hidden="true">↓</span></a>
+            <a class="button secondary" href="#guion">Guion de defensa <span aria-hidden="true">↓</span></a>
           </div>
-          <div class="hero-note"><span class="line"></span><span>Diseño centrado en cada persona</span></div>
+          <div class="hero-note"><span class="line"></span><span>Defensa ante inversores · 9 diapositivas · 7 minutos</span></div>
         </div>
         <div class="hero-art">
-          <div class="orbit" aria-hidden="true"></div>
-          <div class="orbit two" aria-hidden="true"></div>
-          <figure class="photo-visual use-photo">
-            <picture>
-              <source type="image/webp" srcset="assets/prosthesis-use-640.webp 640w, assets/prosthesis-use-1024.webp 1024w, assets/prosthesis-use-1536.webp 1536w" sizes="(max-width: 960px) min(610px, calc(100vw - 48px)), 540px">
-              <img src="assets/prosthesis-use.jpg" width="1536" height="1024" fetchpriority="high" alt="Hailey Dawson lanza una pelota de béisbol usando una mano protésica impresa en 3D, en Oriole Park en 2015">
-            </picture>
-            <figcaption>Hailey Dawson · Uso real de una mano impresa en 3D.<br><a href="#foto-hailey">Keith Allison · CC BY-SA 2.0</a> · Referencia externa.</figcaption>
+          <figure class="hero-model">
+            <div class="model-tag"><span>NL–01 / MANO</span><span>MAQUETA</span></div>
+            <img src="assets/hand-preview.svg" width="720" height="540" fetchpriority="high" alt="Maqueta conceptual de una mano con carcasa clara, juntas oscuras y pulgar lateral">
+            <figcaption><span>Modelo conceptual de demostración</span><a href="#demo">Ver demo 3D ↗</a></figcaption>
           </figure>
         </div>
       </div>
-      <div class="hero-bottom"><div class="wrap"><span>01 / Una idea con propósito</span><span>Desliza para explorar ↓</span></div></div>
+      <nav class="wrap pitch-map" aria-label="Cuatro preguntas de la exposición">
+        <a href="#idea"><span>01</span> ¿Qué problema resolvemos?</a>
+        <a href="#producto"><span>02</span> ¿Qué ofrecemos?</a>
+        <a href="#proceso"><span>03</span> ¿Qué aporta la digitalización?</a>
+        <a href="#cierre"><span>04</span> ¿Qué necesitamos validar?</a>
+      </nav>
     </section>
 
     <section class="section statement" id="idea">
       <div class="wrap statement-grid">
         <div data-reveal>
-          <span class="eyebrow">01 · La empresa</span>
-          <div class="number">01/06</div>
-          <h2>La tecnología empieza <span class="accent">escuchando.</span></h2>
+          <span class="eyebrow">01 · ¿Qué problema resolvemos?</span>
+          <h2>Adaptar una pieza. <span class="accent">Encontrar su recambio.</span></h2>
         </div>
         <div data-reveal>
-          <p>Las necesidades y medidas de cada persona son distintas. Nuestra idea: imaginar un proceso de diseño de prótesis de mano que parta de sus características concretas, con fabricación bajo demanda.</p>
-          <aside><strong>¿A quién se dirigiría?</strong><br>La propuesta plantea colaborar en el futuro con profesionales sanitarios y centros especializados. Cualquier uso clínico requeriría evaluación y las autorizaciones correspondientes.</aside>
+          <p>Un ajuste a medida exige saber qué versión se revisó. En un pedido de catálogo, el reto es identificar la configuración y su recambio compatible. NewLife 3D estudiaría ambos problemas con centros de Granada.</p>
+          <aside><strong>Quién usa, quién decide y quién compra.</strong><br>La persona usa la prótesis; un profesional cualificado participa en el diseño, selecciona la configuración y decide el ajuste final; el centro tramitaría el encargo.</aside>
         </div>
       </div>
     </section>
 
     <section class="section" id="producto">
       <div class="wrap">
-        <div class="section-head" data-reveal>
-          <span class="eyebrow">02 · Producto o servicio</span>
-          <h2>Una prótesis pensada <span class="accent">desde el ajuste.</span></h2>
-          <p>El ejemplo central es una prótesis de mano personalizada, presentada aquí como concepto de diseño. La web muestra cómo podría pasar de un modelo digital a un prototipo físico.</p>
+        <div class="section-head">
+          <span class="eyebrow">02 · ¿Qué ofrecemos?</span>
+          <h2>Dos líneas, <span class="accent">dos formas de pedir.</span></h2>
+          <p>Ambas son propuestas académicas pendientes de evaluación. El catálogo sería un punto de partida; la selección y el ajuste final corresponderían a profesionales cualificados.</p>
         </div>
-        <div class="product-grid">
-          <div class="product-card" data-reveal>
-            <figure class="photo-visual use-photo">
-              <picture>
-                <source type="image/webp" srcset="assets/prosthesis-use-640.webp 640w, assets/prosthesis-use-1024.webp 1024w, assets/prosthesis-use-1536.webp 1536w" sizes="(max-width: 960px) min(650px, calc(100vw - 48px)), 555px">
-                <img src="assets/prosthesis-use.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt="Hailey Dawson utiliza su mano impresa en 3D para lanzar una pelota durante un primer lanzamiento de béisbol">
-              </picture>
-              <figcaption>Una aplicación real que inspira la propuesta; no es un producto de NewLife.<br><a href="#foto-hailey">Foto: Keith Allison · CC BY-SA 2.0</a></figcaption>
-            </figure>
-          </div>
-          <div class="product-content" data-reveal>
-            <span class="small-label">La propuesta</span>
-            <h3>Del modelo digital a una pieza física.</h3>
-            <p>Primero se recogerían las medidas y necesidades con un profesional cualificado. Después se diseñaría un modelo digital, se prepararía su fabricación y se evaluaría el prototipo antes de cualquier aplicación real.</p>
-            <div class="feature-list">
-              <div class="feature"><span class="dot" aria-hidden="true">✓</span><div><strong>Personalización</strong><p>Objetivo: ajustar la geometría al caso y facilitar nuevas versiones frente a un proceso basado en moldes físicos. Las mejoras de ajuste tendrían que comprobarse.</p></div></div>
-              <div class="feature"><span class="dot" aria-hidden="true">✓</span><div><strong>Iteración digital</strong><p>Revisar el diseño en pantalla antes de fabricar una nueva versión.</p></div></div>
-              <div class="feature"><span class="dot" aria-hidden="true">✓</span><div><strong>Producción bajo demanda</strong><p>Fabricar cuando exista una necesidad definida, con control de material y residuos.</p></div></div>
+        <div class="line-grid">
+          <article class="line-card">
+            <div class="line-card-copy">
+              <span class="small-label">A / Diseño a medida</span><h3>Prótesis de mano personalizada</h3>
+              <dl><div><dt>Quién encarga</dt><dd>Ortopedia o centro especializado.</dd></div><div><dt>Qué se adapta</dt><dd>Geometría y ajuste según medidas y necesidades, con un profesional cualificado.</dd></div><div><dt>Cómo se pide</dt><dd>Encargo con requisitos y revisión del archivo digital antes de prototipar.</dd></div><div><dt>Qué se cobraría</dt><dd>Diseño y prototipado.</dd></div></dl>
             </div>
-          </div>
+            <figure class="concept-visual line-visual">
+              <img src="assets/esquema-newlife.svg" width="600" height="400" loading="lazy" alt="Mano de prueba con una carcasa separada y una flecha hacia su recambio">
+              <figcaption><strong>Ejemplo:</strong> si falta holgura, se corrige la carcasa en el CAD (v01 → v02) y se fabrica solo esa versión para evaluarla.</figcaption>
+            </figure>
+          </article>
+          <article class="line-card catalog-line">
+            <div class="line-card-copy">
+              <span class="small-label">B / Configuraciones de catálogo</span><h3>Prótesis de antebrazo estandarizada</h3>
+              <dl><div><dt>Quién encarga</dt><dd>Centro de salud u hospital.</dd></div><div><dt>Qué se adapta</dt><dd>Se parte de una referencia con módulos reemplazables; el profesional selecciona y ajusta.</dd></div><div><dt>Cómo se pide</dt><dd>El centro tramita la referencia por catálogo digital; NewLife registra envío y recambios.</dd></div><div><dt>Qué se cobraría</dt><dd>Unidades y recambios.</dd></div></dl>
+            </div>
+            <figure class="concept-visual line-visual">
+              <img src="assets/forearm-catalog.svg" width="720" height="480" loading="lazy" alt="Esquema de antebrazo con cuerpo, módulo terminal separable y etiqueta de referencia AF-01">
+              <figcaption><strong>Ejemplo ficticio:</strong> la referencia AF-01 identificaría la configuración y sus módulos compatibles.</figcaption>
+            </figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section demo-section" id="demo">
+      <div class="wrap demo-layout">
+        <div class="section-head">
+          <span class="eyebrow">Demo · Mano a medida</span>
+          <h2>La carcasa, <span class="accent">desde todos los ángulos.</span></h2>
+          <p>Gira la mano para distinguir la carcasa, la muñeca y las uniones. Acércate al borde entre piezas: es la zona que explica por qué revisaríamos una pieza y no toda la mano.</p>
+        </div>
+        <div data-hand-viewer>
+          <figure class="viewer-preview"><img src="assets/hand-preview.svg" width="720" height="540" loading="lazy" alt="Mano de demostración en perspectiva, con la carcasa diferenciada de la muñeca y los dedos"><figcaption>Modelo conceptual de demostración · Maqueta propia de NewLife</figcaption></figure>
+          <button class="button secondary viewer-load" type="button" hidden>Abrir visor 3D</button>
         </div>
       </div>
     </section>
 
     <section class="section process" id="proceso" tabindex="-1">
       <div class="wrap">
-        <div class="section-head" data-reveal>
-          <span class="eyebrow">Cómo funcionaría</span>
-          <h2>Un recorrido de <span class="accent">cuatro pasos.</span></h2>
-          <p>Medidas y diseño CAD → archivo compartido en la nube → impresión 3D → ensayos conectados mediante IoT. La IA apoyaría la revisión de variantes durante el diseño.</p>
+        <div class="section-head">
+          <span class="eyebrow">03 · ¿Qué aporta la digitalización?</span>
+          <h2>Del ajuste <span class="accent">al pedido registrado.</span></h2>
+          <p>En la mano se registra cada cambio de diseño; en el antebrazo, cada pedido y los recambios asociados a una referencia.</p>
         </div>
-        <figure class="photo-visual process-visual" data-reveal>
-          <picture>
-            <source type="image/webp" srcset="assets/prosthesis-team-640.webp 640w, assets/prosthesis-team-1024.webp 1024w, assets/prosthesis-team-1536.webp 1536w" sizes="(max-width: 1008px) calc(100vw - 48px), 960px">
-            <img src="assets/prosthesis-team.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt="Danny Letain muestra su brazo biónico junto al equipo de ingeniería de Simon Fraser University en un laboratorio">
-          </picture>
-          <figcaption>Danny Letain con un equipo de ingeniería de Simon Fraser University, 2016.<br><a href="#foto-equipo">Dale Northey / SFU · CC BY 2.0</a> · Ejemplo de colaboración, ajeno a NewLife.</figcaption>
-        </figure>
-        <div class="steps">
-          <div class="step" data-reveal><span class="idx">01</span><h3>Escuchar y medir</h3><p>Definir el caso y recopilar medidas con supervisión profesional.</p></div>
-          <div class="step" data-reveal><span class="idx">02</span><h3>Diseñar en 3D</h3><p>Crear y revisar un modelo digital adaptado a los requisitos.</p></div>
-          <div class="step" data-reveal><span class="idx">03</span><h3>Prototipar</h3><p>Imprimir una versión de prueba por capas y comprobar el acabado.</p></div>
-          <div class="step" data-reveal><span class="idx">04</span><h3>Evaluar y mejorar</h3><p>Recoger observaciones, modificar el diseño y validar lo necesario.</p></div>
+        <div class="flow-grid">
+          <article class="flow-card"><h3>A / Encargo personalizado</h3><ol><li><strong>Medir:</strong> el profesional toma medidas y recoge las necesidades.</li><li><strong>Diseñar:</strong> el taller modela en CAD y compara variantes con ayuda de la IA.</li><li><strong>Revisar:</strong> el centro revisa el modelo versionado en la nube con acceso autorizado.</li><li><strong>Prototipar:</strong> se imprime en 3D la pieza de prueba.</li><li><strong>Evaluar:</strong> el equipo recoge fuerza y ciclos con el banco IoT y decide si revisar el diseño.</li></ol></article>
+          <article class="flow-card catalog-line"><h3>B / Pedido de catálogo</h3><ol><li><strong>Seleccionar:</strong> el profesional elige una referencia inicial.</li><li><strong>Pedir:</strong> el centro registra la referencia y la cantidad en el catálogo en la nube.</li><li><strong>Enviar:</strong> NewLife registraría el estado y el envío de las unidades.</li><li><strong>Ajustar:</strong> el profesional comprueba la selección y realiza el ajuste final.</li><li><strong>Reponer:</strong> el centro solicita el módulo compatible y el recambio queda registrado.</li></ol></article>
         </div>
-      </div>
-    </section>
-
-    <section class="section" id="tecnologia">
-      <div class="wrap">
-        <div class="section-head" data-reveal>
-          <span class="eyebrow">03 · Tecnologías habilitadoras</span>
-          <h2>Herramientas con una <span class="accent">función concreta.</span></h2>
-          <p>Cuatro tecnologías del tema, conectadas a un mismo proceso: diseñar, fabricar y revisar un prototipo personalizado de mano.</p>
-        </div>
-        <div class="tech-grid">
-          <article class="tech-card" data-num="01" data-reveal>
-            <span class="icon" aria-hidden="true">3D</span><h3>Impresión 3D</h3>
-            <p>La fabricación aditiva convertiría el modelo digital en piezas físicas, capa a capa.</p>
-            <p class="tech-example"><strong>Ejemplo NewLife.</strong> Imprimir una carcasa de prueba adaptada a las medidas del caso y cambiar solo esa pieza al revisar el diseño.</p>
-          </article>
-          <article class="tech-card" data-num="02" data-reveal>
-            <span class="icon" aria-hidden="true">IA</span><h3>Inteligencia artificial</h3>
-            <p>Apoyaría la comparación de variantes de diseño según restricciones definidas por el equipo técnico.</p>
-            <p class="tech-example"><strong>Ejemplo NewLife.</strong> Proponer distintas geometrías internas para una carcasa más ligera. El equipo revisaría las propuestas mediante simulaciones y ensayos; la IA no validaría su seguridad.</p>
-          </article>
-          <article class="tech-card" data-num="03" data-reveal>
-            <span class="icon" aria-hidden="true">IoT</span><h3>Internet de las cosas</h3>
-            <p>Conectaría sensores del banco de pruebas a una aplicación para consultar sus mediciones.</p>
-            <p class="tech-example"><strong>Ejemplo NewLife.</strong> Enviar por red los datos de fuerza y ciclos de apertura de un prototipo a un panel, para detectar comportamientos que necesiten revisión.</p>
-          </article>
-          <article class="tech-card" data-num="04" data-reveal>
-            <span class="icon" aria-hidden="true">CL</span><h3>Computación en la nube</h3>
-            <p>Permitiría almacenar modelos y colaborar sobre versiones del diseño con acceso autorizado.</p>
-            <p class="tech-example"><strong>Ejemplo NewLife.</strong> El técnico subiría la versión 02 y el centro colaborador dejaría observaciones antes de aprobar la siguiente impresión de prueba.</p>
-          </article>
-        </div>
-        <p class="tech-note">Selección basada en el apartado 1 de los apuntes (págs. 1–3), con <a class="source-link" href="#fuentes">referencias públicas complementarias</a>. Los ejemplos son propuestas propias para NewLife, no funciones de un producto existente. La protección de datos y de equipos sería transversal a las cuatro tecnologías.</p>
+        <div class="tech-strip" id="tecnologia" role="group" aria-label="Funciones de las tecnologías"><span><b>CAD</b> Diseñar</span><span><b>IA</b> Comparar variantes</span><span><b>Nube</b> Versiones y pedidos</span><span><b>Impresión 3D</b> Fabricar prototipos</span><span><b>IoT</b> Registrar ensayos</span></div>
+        <p class="tech-note">La IA ayudaría a comparar opciones; las decisiones y la evaluación corresponderían al equipo. Aplicaciones propuestas a partir del temario y las <a class="source-link" href="#fuentes">fuentes</a>.</p>
       </div>
     </section>
 
@@ -187,7 +171,7 @@
         <div data-reveal>
           <span class="eyebrow">04 · Economía circular</span>
           <h2>Diseñar mejor también es <span class="accent">producir mejor.</span></h2>
-          <p class="lead">Reducir material, prolongar la vida de las piezas y medir el consumo desde el primer prototipo.</p>
+          <p class="lead">Si solo falla la carcasa, se revisa esa pieza y se conservan los módulos que todavía sirven.</p>
           <p class="muted"><strong>Modelo elegido: producción JIT, bajo demanda.</strong> Fabricar tras definir cada encargo limitaría el stock de piezas que quizá no se utilicen. Se complementaría con ecodiseño y extensión de la vida del producto mediante componentes reparables.</p>
           <p class="tech-note">Aplicación de los modelos del apartado 3 de los apuntes. Consulta también las <a class="source-link" href="#fuentes">referencias sobre economía circular</a>. El ahorro ambiental tendría que medirse; imprimir en 3D no implica por sí solo un impacto menor.</p>
         </div>
@@ -198,6 +182,16 @@
           <div class="sustain-card" data-reveal><span>04</span><div><h3>Medir para reducir energía</h3><p>Usar mediciones IoT de consumo y registros en la nube para comparar kWh por pieza, reducir tiempos de espera y elegir ajustes de impresión eficientes.</p></div></div>
         </div>
       </div>
+      <div class="wrap circular-path" role="group" aria-labelledby="circular-path-title">
+        <h3 id="circular-path-title">El recorrido de una carcasa</h3>
+        <ol>
+          <li><strong>Encargo</strong><span>Se recupera el modelo.</span></li>
+          <li><strong>Fabricación</strong><span>Se imprime a demanda.</span></li>
+          <li><strong>Revisión</strong><span>Se comprueba qué sigue sirviendo.</span></li>
+          <li><strong>Recambio</strong><span>Se cambia solo la pieza necesaria.</span></li>
+        </ol>
+        <p>La versión y el material del recambio quedan registrados para la siguiente revisión.</p>
+      </div>
     </section>
 
     <section class="section" id="mercado">
@@ -205,60 +199,110 @@
         <div class="section-head" data-reveal>
           <span class="eyebrow">05 · Nuevos mercados</span>
           <h2>Una oportunidad que nace de la <span class="accent">personalización.</span></h2>
-          <p>El diseño digital y la impresión 3D abrirían una oportunidad de servicio: conservar y actualizar modelos personalizados para preparar nuevos prototipos o repuestos sin empezar cada diseño desde cero.</p>
+          <p>La nube permite conservar la versión correcta y la impresión 3D permite fabricar el recambio cuando se pide. Juntas abrirían un servicio de mantenimiento documentado para centros sin taller digital propio.</p>
         </div>
         <div class="market-layout">
           <div class="market-panel" data-reveal>
             <span class="small-label">Necesidad y posibles clientes</span><h3>Del encargo al seguimiento</h3>
             <p>La digitalización crea la necesidad de gestionar versiones, permisos y cambios del modelo a lo largo del tiempo.</p>
             <ul>
-              <li><strong>Ortopedias y centros especializados:</strong> posibles encargos de diseño y prototipado.</li>
-              <li><strong>Centros de formación e investigación:</strong> modelos de prueba y demostración.</li>
-              <li><strong>Usuarios finales:</strong> destinatarios de una futura solución a través de profesionales cualificados.</li>
+              <li><strong>Mano personalizada:</strong> ortopedias y centros especializados que necesiten encargar diseño o prototipado.</li>
+              <li><strong>Antebrazo de catálogo:</strong> centros de salud y hospitales que tramitarían unidades y reposiciones por referencia.</li>
+              <li><strong>Nuevos clientes:</strong> laboratorios docentes y universidades que podrían encargar prototipos o repuestos para prácticas, sin uso clínico.</li>
             </ul>
-            <div class="market-callout">Nuevo servicio propuesto: archivo digital de cada diseño y preparación de recambios bajo demanda, con trazabilidad de las revisiones.</div>
+            <div class="market-callout">Hipótesis de ingresos: diseño y prototipado en la línea a medida; unidades y recambios en la línea de catálogo. No hay precios ni demanda validados.</div>
           </div>
           <div class="market-panel" data-reveal>
             <span class="small-label">Competencia y diferenciación</span><h3>Un sector con soluciones reales</h3>
             <p>Referencias para estudiar la competencia: <a class="source-link" href="https://openbionics.com/hero-arm/" target="_blank" rel="noopener noreferrer">Open Bionics (Hero Arm)</a> y <a class="source-link" href="https://www.ottobock.com/es-es/product/8E7----61161" target="_blank" rel="noopener noreferrer">Ottobock (bebionic)</a>. Son empresas del ámbito protésico; su oferta no equivale a nuestro concepto de clase.</p>
-            <p>NewLife buscaría diferenciarse mediante colaboración cercana en Granada, documentación de cada ajuste y diseño modular. Son objetivos por contrastar, sin afirmar ventajas de precio, calidad o eficacia frente a productos existentes.</p>
-            <div class="market-callout">No se plantea inventar el mercado de las prótesis: se propone una forma de prestar el servicio dentro de él.</div>
+            <p>La alternativa para el centro sería recurrir a su proveedor habitual o gestionar el recambio en su propio taller, si dispone de uno. NewLife buscaría diferenciarse con un servicio local que conserve el historial de cada ajuste.</p>
+            <div class="market-callout">La prueba comercial: ¿ese historial ahorra suficiente trabajo como para que el centro pague por el servicio?</div>
           </div>
         </div>
+        <p class="tech-note" id="market-comparison-help">Comparación documental consultada el <time datetime="2026-11-18">18 de noviembre de 2026</time>, a partir de las fichas de los fabricantes. En pantallas estrechas, desplaza la tabla horizontalmente; con teclado, enfócala y usa las flechas.</p>
+        <div class="comparison-scroll" role="region" aria-labelledby="market-comparison-caption" aria-describedby="market-comparison-help" tabindex="0">
+          <table class="market-comparison">
+            <caption id="market-comparison-caption">Soluciones existentes y alcance propuesto de NewLife</caption>
+            <thead><tr><th scope="col">Aspecto</th><th scope="col">Open Bionics · Hero Arm</th><th scope="col">Ottobock · bebionic</th><th scope="col">NewLife · concepto académico</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Oferta</th><td>Prótesis mioeléctrica personalizada, con varios agarres.</td><td>Mano mioeléctrica multiarticulada, integrada en una solución ortoprotésica.</td><td>Mano a medida y antebrazo de catálogo; ambas líneas son propuestas académicas.</td></tr>
+              <tr><th scope="row">Personalización</th><td>Escaneado 3D del miembro, encaje a medida y cubiertas intercambiables.</td><td>Opciones de muñeca y configuración de patrones de agarre por el equipo profesional.</td><td>Estudiar carcasas adaptadas, componentes sustituibles y un archivo de versiones.</td></tr>
+              <tr><th scope="row">Control y datos</th><td>Sensores que detectan actividad muscular para controlar la mano.</td><td>Control por señales mioeléctricas y conexión Bluetooth al software de configuración.</td><td>IoT para mediciones de un banco de pruebas; no se ha implementado control de una prótesis.</td></tr>
+              <tr><th scope="row">Servicio</th><td>Evaluación y adaptación por profesionales protésicos.</td><td>Adaptación, formación y revisiones periódicas dentro del tratamiento ortoprotésico.</td><td>Colaboración local y documentación de ajustes como objetivos por contrastar.</td></tr>
+              <tr><th scope="row">Fuente</th><td><a class="source-link" href="https://openbionics.com/hero-arm/">Open Bionics · ficha Hero Arm</a></td><td><a class="source-link" href="https://www.ottobock.com/es-es/product/8E7----61161">Ottobock · ficha bebionic</a></td><td>Propuesta propia de esta actividad de clase.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tech-note">La personalización y el acompañamiento profesional ya existen en el sector. La comparación describe ofertas y objetivos, sin establecer equivalencia clínica ni ventajas de precio, eficacia o sostenibilidad de NewLife. No es un estudio exhaustivo del mercado.</p>
       </div>
     </section>
 
     <section class="section future" id="futuro">
       <div class="wrap">
         <div class="section-head" data-reveal>
-          <span class="eyebrow">06 · Miramos al futuro</span>
-          <h2>Lo siguiente se puede <span class="accent">imaginar hoy.</span></h2>
-          <p>Dos tecnologías de la lista de THD emergentes del apartado 5 de los apuntes. Las aplicaciones siguientes son hipótesis de investigación para NewLife.</p>
+          <span class="eyebrow">04 · ¿Qué necesitamos validar?</span>
+          <h2>Primero, validar. <span class="accent">Después, investigar.</span></h2>
+          <p>Primero definiríamos un caso de mano y lo evaluaríamos en banco. En paralelo revisaríamos con el centro cómo selecciona, pide y repone una referencia de antebrazo. Las tecnologías siguientes serían líneas de investigación posteriores.</p>
         </div>
         <div class="future-grid">
           <article class="future-card" data-reveal>
             <span class="glyph" aria-hidden="true">M+</span><h3>Materiales avanzados</h3>
             <p><strong>En qué consisten.</strong> Materiales con propiedades específicas, como resistencia, ligereza o respuesta a cambios externos.</p>
-            <p><strong>Aplicación propuesta.</strong> Investigar un módulo de prueba con un material cuya rigidez pueda variar en zonas concretas, para estudiar distintos comportamientos sin fabricar una pieza completa por cada variante.</p>
+            <p><strong>Uso en NewLife.</strong> Investigar materiales que permitan variar la rigidez por zonas en los prototipos.</p>
+            <p><strong>Aplicación experimental.</strong> Usar un mismo módulo de prueba como banco reconfigurable: endurecer una zona y flexibilizar otra para comparar configuraciones sin reimprimir el módulo cada vez.</p>
             <p><strong>Ventaja buscada.</strong> Explorar un equilibrio entre flexibilidad y soporte. La viabilidad, durabilidad y compatibilidad tendrían que ensayarse.</p>
+            <p class="tech-note">Antecedente: <a class="source-link" href="#ref-materiales">Aksoy y Shea (2020)</a> investigan elastómeros con modulación local de rigidez. Es un resultado de laboratorio, no una prótesis validada ni una implementación de NewLife.</p>
           </article>
           <article class="future-card" data-reveal>
             <span class="glyph" aria-hidden="true">µ</span><h3>Micro y nanoelectrónica</h3>
             <p><strong>En qué consiste.</strong> Miniaturizar componentes electrónicos para integrar sensores y procesamiento en menos espacio.</p>
-            <p><strong>Aplicación propuesta.</strong> Investigar una matriz de microsensores integrada en la carcasa de prueba que registre cómo se reparten las cargas durante ensayos controlados.</p>
+            <p><strong>Uso en NewLife.</strong> Miniaturizar la instrumentación para medir cargas dentro de la carcasa de prueba.</p>
+            <p><strong>Aplicación experimental.</strong> Integrar una matriz de microsensores en la carcasa y visualizar un mapa de cargas para comparar dos versiones en un ensayo de banco.</p>
             <p><strong>Ventaja buscada.</strong> Obtener mediciones en más puntos con menos volumen añadido, para orientar ajustes del prototipo.</p>
+            <p class="tech-note">Antecedente: <a class="source-link" href="#ref-sensores">Tee y colaboradores (2015)</a> convierten presión en señales digitales mediante electrónica orgánica flexible. No demuestra nuestra matriz ni su integración en una carcasa.</p>
           </article>
         </div>
-        <p class="tech-note">Fuente conceptual: apuntes, págs. 15–16. No se afirma que estas ideas sean inéditas ni que su uso sea minoritario en el sector: esa parte de la actividad requiere una revisión específica del estado de la técnica.</p>
+        <p class="tech-note">Selección temática: apartado 5 de los apuntes, págs. 15–16. Estas dos aplicaciones se plantean como ensayos exploratorios. Las fichas de los competidores consultados no describen estos ensayos, pero no bastan para estimar su uso en todo el sector.</p>
       </div>
     </section>
 
     <section class="closing" id="cierre">
       <div class="wrap" data-reveal>
-        <span class="eyebrow">La idea, en una frase</span>
-        <h2>Una prótesis empieza con <span class="accent">una persona.</span></h2>
-        <p>NewLife 3D propone unir diseño personalizado, fabricación digital y una mirada sostenible. Este proyecto de clase es el primer paso para estudiar si la idea puede llevarse a la práctica.</p>
-        <a class="button primary" href="#inicio">Volver al inicio ↑</a>
+        <span class="eyebrow">04 · Petición a los inversores</span>
+        <h2>Buscamos <span class="accent">un centro colaborador.</span></h2>
+        <p>Pedimos apoyo para conectar con un centro de Granada que nos ayude a definir y evaluar en banco el primer prototipo de mano, y a contrastar si el catálogo de antebrazo encaja en su forma de seleccionar referencias, pedir unidades y gestionar recambios. El piloto no incluiría uso en pacientes.</p>
+        <a class="button primary" href="#guion">Preparar la defensa ↓</a>
+      </div>
+    </section>
+
+    <section class="section rehearsal" id="guion" aria-labelledby="guion-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Preparación de la defensa oral</span>
+          <h2 id="guion-title">Guion de <span class="accent">defensa.</span></h2>
+          <p><strong>7 minutos para 9 diapositivas</strong>, más preguntas. Usa las cuatro preguntas como hilo conductor y ensaya la demo una vez con ratón y otra con la imagen de respaldo.</p>
+        </div>
+        <ol class="rehearsal-list">
+          <li><div><span>01 · 25 s</span><h3>Portada</h3></div><p>Presenta NewLife 3D como empresa ficticia de Granada. Abre con la diferencia: «una mano a medida y un antebrazo que se pediría por referencia».</p></li>
+          <li><div><span>02 · 40 s</span><h3>Problema</h3></div><p>Contrasta recuperar la versión de una pieza a medida con localizar un recambio compatible. Separa persona usuaria, profesional y centro comprador.</p></li>
+          <li><div><span>03 · 55 s</span><h3>Comparativa</h3></div><p>Lee cada línea de izquierda a derecha: quién encarga, qué se adapta, cómo se tramita y qué se cobraría. Seleccionar del catálogo no elimina el ajuste profesional.</p></li>
+          <li><div><span>04 · 60 s</span><h3>Demo 3D</h3></div><p>Gira para mostrar el dorso, la palma y la unión con la muñeca. Acércate al borde de la carcasa: si faltara holgura, allí revisaríamos la pieza en CAD y probaríamos la v02. Si el visor no carga, señala las mismas zonas sobre la imagen.</p></li>
+          <li><div><span>05 · 60 s</span><h3>Proceso digital</h3></div><p>Recorre medidas, CAD e IA, revisión en nube, impresión y evaluación IoT. Compara con el pedido por referencia y el registro de envío y recambios.</p></li>
+          <li><div><span>06 · 50 s</span><h3>Clientes e ingresos</h3></div><p>Explica las dos hipótesis de cobro. Hero Arm y bebionic son referencias del sector; aún no sabemos si un centro preferiría NewLife a su proveedor.</p></li>
+          <li><div><span>07 · 40 s</span><h3>Sostenibilidad</h3></div><p>Explica la fabricación bajo demanda y qué módulos podrían conservarse. Mide residuos y energía incluyendo los intentos fallidos.</p></li>
+          <li><div><span>08 · 45 s</span><h3>Hoja de ruta</h3></div><p>Primero el caso y el banco; en paralelo, comprobar el flujo de catálogo. Deja la rigidez variable y los microsensores para investigación posterior.</p></li>
+          <li><div><span>09 · 45 s</span><h3>Petición</h3></div><p>«Ayudadnos a encontrar un centro de Granada que defina y evalúe el primer prototipo con nosotros y revise si el catálogo encaja en su forma de trabajar».</p></li>
+        </ol>
+        <div class="rehearsal-questions">
+          <h3>Preguntas de un inversor</h3>
+          <p>Ensayad en parejas: una persona pregunta y la otra tiene 30 segundos para responder. Empezad por la respuesta directa, decid qué falta por demostrar y explicad cómo lo comprobaríais. Abrid la respuesta de ejemplo después de contestar.</p>
+          <details><summary>¿Cómo sabéis que un centro pagaría?</summary><p>Aún no hay demanda validada. Probaríamos qué encargos haría un centro, qué coste tiene hoy y si aceptaría pagar por un diseño o por una unidad de catálogo.</p></details>
+          <details><summary>¿Por qué os elegirían frente a su proveedor?</summary><p>Hero Arm ya ofrece cubiertas intercambiables. Evaluaríamos si el historial de cambios y pedidos aporta algo frente al proceso habitual del centro.</p></details>
+          <details><summary>¿Cuánto cobraríais?</summary><p>No hay tarifa. Estimaríamos horas, materiales, energía, descartes y ensayos; después contrastaríamos el coste con lo que el centro pagaría por cada línea.</p></details>
+          <details><summary>¿Un antebrazo de catálogo sirve para cualquiera?</summary><p>No. Una referencia identifica la configuración inicial y los módulos compatibles. Un profesional cualificado decide la selección y el ajuste final.</p></details>
+          <details><summary>¿El modelo 3D se podría usar en un paciente?</summary><p>Es una maqueta para explicar el concepto. El primer prototipo se evaluaría en banco; eso no demuestra seguridad para uso clínico.</p></details>
+          <details><summary>¿Por qué sería más sostenible?</summary><p>No hay resultados. Compararíamos residuos por prototipo y consumo por pieza apta, incluidos soportes e intentos fallidos, con un proceso comparable.</p></details>
+        </div>
       </div>
     </section>
 
@@ -267,7 +311,7 @@
         <div class="section-head">
           <span class="eyebrow">Para seguir explorando</span>
           <h2 id="fuentes-title">Fuentes y <span class="accent">referencias.</span></h2>
-          <p>Lecturas públicas que complementan los apuntes de clase. Explican conceptos generales; las aplicaciones de NewLife son propuestas propias.</p>
+          <p>Documentos de clase: <cite>Trabajo del tema 2: Diseña una empresa del futuro</cite> (enunciado y rúbrica) y <cite>Tecnologías habilitadoras digitales</cite> (apartados 1–5). Las lecturas públicas complementan el temario.</p>
         </div>
         <ol class="reference-list">
           <li><a class="source-link" href="https://www.nist.gov/additive-manufacturing">NIST · Additive manufacturing</a><p>Investigación, medición y estándares de fabricación aditiva.</p></li>
@@ -276,12 +320,24 @@
           <li><a class="source-link" href="https://csrc.nist.gov/pubs/sp/800/145/final">Peter Mell y Tim Grance · The NIST Definition of Cloud Computing</a><p>NIST SP 800-145, septiembre de 2011. Definición y características de la computación en la nube.</p></li>
         </ol>
         <p class="tech-note">Referencias consultadas el <time datetime="2026-11-17">17 de noviembre de 2026</time>. Las referencias de mercado se enlazan en su <a class="source-link" href="#mercado">apartado correspondiente</a>.</p>
+        <h3 id="investigacion-title">Investigación y evaluación de tecnologías</h3>
+        <ol class="reference-list" aria-labelledby="investigacion-title">
+          <li id="ref-ia"><a class="source-link" href="https://www.nist.gov/itl/ai-risk-management-framework" lang="en">NIST · AI Risk Management Framework</a><p>Marco voluntario de 2023 para incorporar evaluación y gestión de riesgos al desarrollo y uso de IA; no valida por sí mismo un diseño protésico.</p></li>
+          <li id="ref-materiales"><a class="source-link" href="https://doi.org/10.1002/adfm.202001597" lang="en">Bekir Aksoy y Herbert Shea · Reconfigurable and Latchable Shape-Morphing Dielectric Elastomers Based on Local Stiffness Modulation</a><p><cite lang="en">Advanced Functional Materials</cite>, 2020. DOI: 10.1002/adfm.202001597. Antecedente experimental de cambio local de rigidez mediante materiales y calentamiento; no demuestra viabilidad de uso protésico. <a class="source-link" href="https://api.crossref.org/works/10.1002/adfm.202001597">Resumen público en el registro Crossref (JSON)</a>; el acceso al texto editorial puede requerir suscripción.</p></li>
+          <li id="ref-sensores"><a class="source-link" href="https://doi.org/10.1126/science.aaa9306" lang="en">Benjamin C.-K. Tee y colaboradores · A skin-inspired organic digital mechanoreceptor</a><p><cite lang="en">Science</cite>, 350(6258), 313–316, 2015. DOI: 10.1126/science.aaa9306. Demostración de un sensor de presión con circuito flexible; no demuestra la matriz propuesta de NewLife. <a class="source-link" href="https://europepmc.org/article/MED/26472906">Resumen público en Europe PMC</a>; el texto editorial puede requerir suscripción.</p></li>
+        </ol>
+        <p class="tech-note">Nuevas referencias de investigación y fichas de mercado consultadas el <time datetime="2026-11-18">18 de noviembre de 2026</time>. Se revisaron las fichas de fabricantes y los resúmenes públicos de los artículos. Los apuntes de clase no se redistribuyen en este repositorio.</p>
         <h3 id="creditos-fotograficos">Fotografías: personas y aplicaciones reales</h3>
         <p class="muted">Las imágenes documentan iniciativas existentes e independientes. No muestran clientes, instalaciones ni productos de NewLife.</p>
+        <div class="reference-gallery">
+          <figure class="photo-visual"><picture><source type="image/webp" srcset="assets/prosthesis-use-640.webp 640w, assets/prosthesis-use-1024.webp 1024w" sizes="(max-width: 700px) calc(100vw - 48px), 560px"><img src="assets/prosthesis-use.jpg" width="1536" height="1024" loading="lazy" alt="Hailey Dawson lanza una pelota con una mano impresa en 3D"></picture><figcaption><a href="#foto-hailey">Hailey Dawson · Keith Allison · CC BY-SA 2.0</a></figcaption></figure>
+          <figure class="photo-visual"><picture><source type="image/webp" srcset="assets/prosthesis-team-640.webp 640w, assets/prosthesis-team-1024.webp 1024w" sizes="(max-width: 700px) calc(100vw - 48px), 560px"><img src="assets/prosthesis-team.jpg" width="1536" height="1024" loading="lazy" alt="Danny Letain con su brazo biónico y el equipo de ingeniería de Simon Fraser University"></picture><figcaption><a href="#foto-equipo">Danny Letain y equipo · Dale Northey / SFU · CC BY 2.0</a></figcaption></figure>
+        </div>
         <ul class="photo-credits">
           <li id="foto-hailey"><strong>Hailey Dawson en Oriole Park, 17 de agosto de 2015.</strong> Foto de <a class="source-link" href="https://www.flickr.com/photos/keithallison/20646373096/">Keith Allison</a>, disponible en <a class="source-link" href="https://commons.wikimedia.org/wiki/File:Hailey_Dawson_first_pitch_at_Orioles_Park,_August_2015.jpg">Wikimedia Commons</a> bajo <a class="source-link" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. Muestra un uso real de una mano impresa en 3D. Versiones redimensionadas, comprimidas y con encuadre adaptado, distribuidas bajo la misma licencia.</li>
           <li id="foto-equipo"><strong>Danny Letain y el equipo de ingeniería, 18 de marzo de 2016.</strong> Foto de Dale Northey / <a class="source-link" href="https://www.flickr.com/photos/sfupamr/26687556342/">Simon Fraser University</a>, disponible en <a class="source-link" href="https://commons.wikimedia.org/wiki/File:Danny_Letain_et_l%27equipe_d%27ingenieur.jpg">Wikimedia Commons</a>. Se utiliza bajo <a class="source-link" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, la licencia de la fuente Flickr verificada en Commons. Versiones redimensionadas, comprimidas y con encuadre adaptado. Es una referencia de trabajo conjunto en prótesis biónicas, no una demostración de impresión 3D.</li>
         </ul>
+        <p class="muted">La maqueta 3D, su imagen de respaldo y los esquemas de mano y antebrazo son recursos propios de NewLife para esta actividad.</p>
       </div>
     </section>
   </main>
@@ -301,7 +357,7 @@
     <div class="deck-stage" id="deck-stage">
       <section class="deck-overview" id="deck-overview" aria-labelledby="overview-title" hidden>
         <div class="overview-heading">
-          <p class="slide-kicker">NewLife 3D · 11 diapositivas</p>
+          <p class="slide-kicker">NewLife 3D · 9 diapositivas</p>
           <h2 id="overview-title" tabindex="-1">Vista general de la presentación</h2>
           <p>Elige una diapositiva para empezar o retomar la exposición.</p>
         </div>
