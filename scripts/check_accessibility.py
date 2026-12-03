@@ -159,7 +159,8 @@ def main():
     try:
         with sync_playwright() as playwright:
             for name in args.browsers:
-                browser = getattr(playwright, name).launch()
+                options = {"args": ["--enable-unsafe-swiftshader"]} if name == "chromium" else {}
+                browser = getattr(playwright, name).launch(**options)
                 try:
                     check_browser(browser, f"http://127.0.0.1:{server.server_port}/dist/",
                                   args.axe.resolve(), name, failures, reviews, args.screenshots)

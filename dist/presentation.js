@@ -19,9 +19,14 @@
     },
   };
   const handPreview = {
-    src: 'assets/hand-preview.svg',
-    alt: 'Maqueta de una mano con carcasa clara, juntas oscuras y pulgar lateral',
-    caption: 'Modelo conceptual de demostración · Maqueta propia de NewLife',
+    src: 'assets/hand-preview.png',
+    alt: 'Mano Raptor Reloaded con dedos articulados, palma y soporte de muñeca',
+    caption: 'Referencia externa · Raptor Reloaded (e-NABLE)',
+  };
+  const forearmPreview = {
+    src: 'assets/forearm-preview.png',
+    alt: 'Encaje de antebrazo Kwawu 4.0 con un módulo distal en verde',
+    caption: 'Referencia externa · Kwawu 4.0 (Jacquin Buchanan)',
   };
   const sector = [['Open Bionics · Hero Arm', 'https://openbionics.com/hero-arm/'],
     ['Ottobock · bebionic', 'https://www.ottobock.com/es-es/product/8E7----61161']];
@@ -32,9 +37,9 @@
       ['A / Mano personalizada', [['Quién encarga', 'Ortopedia o centro especializado.'], ['Qué se adapta', 'Geometría y ajuste a las medidas y necesidades de la persona.'], ['Cómo se pide', 'Encargo con medidas y revisión del CAD.'], ['Qué se cobraría', 'Diseño y prototipado.']]],
       ['B / Antebrazo de catálogo', [['Quién encarga', 'Centro de salud u hospital.'], ['Qué se adapta', 'Referencia inicial con módulos reemplazables; ajuste profesional.'], ['Cómo se pide', 'Pedido digital por referencia y cantidad.'], ['Qué se cobraría', 'Unidades y recambios.']]],
     ], note:'Propuestas académicas. El profesional cualificado seleccionaría la configuración y haría el ajuste final.' },
-    { section:'demo', label:'Demo 3D', kicker:'02 · Demo en directo', title:'Gira la mano. <em>Acércate a la carcasa.</em>', demo:true },
+    { section:'demo', label:'Demo 3D', kicker:'02 · Demo en directo · Referencias externas', title:'Revisa una pieza. <em>Sustituye un módulo.</em>', demo:true },
     { section:'proceso', label:'Proceso digital', kicker:'03 · ¿Qué aporta la digitalización?', title:'Una versión <em>o una referencia.</em>', columns:[
-      ['A / Encargo personalizado', [['Medir y diseñar', 'El profesional toma medidas. El taller diseña en CAD y compara variantes con IA.'], ['Revisar y fabricar', 'Revisión en la nube e impresión 3D del prototipo.'], ['Evaluar', 'El banco IoT registra fuerza y ciclos. Si cambia el ajuste, se prueba la carcasa v02.']]],
+      ['A / Encargo personalizado', [['Medir y diseñar', 'El profesional toma medidas. El taller diseña en CAD y compara variantes con IA.'], ['Revisar y fabricar', 'Revisión en la nube e impresión 3D del prototipo.'], ['Evaluar', 'El banco IoT registra fuerza y ciclos. Si cambia el ajuste, se prueba el soporte v02.']]],
       ['B / Pedido de catálogo', [['Seleccionar y pedir', 'El profesional elige una referencia. El centro pide en el catálogo en la nube.'], ['Entregar y ajustar', 'NewLife registra el envío. El profesional realiza el ajuste final.'], ['Reponer', 'El centro pide el módulo compatible; NewLife registra el recambio.']]],
     ] },
     { section:'mercado', label:'Clientes e ingresos', kicker:'03 · Clientes y modelo de negocio', title:'¿Quién <em>pagaría y por qué?</em>', points:['Ortopedias: encargar diseño y prototipado sin tener que hacerlo todo en su taller.','Centros de salud y hospitales: pedir unidades y recambios por referencia.','La personalización ya existe. Falta saber si el registro de versiones y pedidos compensa frente al proveedor habitual.'], note:'Hipótesis de cobro: sin tarifas, demanda ni acuerdos validados.', sources:sector },
@@ -118,7 +123,7 @@
       button.className = 'overview-card';
       button.dataset.slideIndex = String(i);
       button.setAttribute('aria-label', `Ir a la diapositiva ${i + 1}: ${slide.label}`);
-      const diagram = slide.diagram || (slide.demo && handPreview);
+      const diagram = slide.diagram || (slide.demo && forearmPreview);
       const preview = diagram ? renderDiagram(diagram, true) : photo
         ? renderPhoto(photo, '', 'overview-picture', '(max-width: 600px) calc(100vw - 76px), (max-width: 1000px) 40vw, 360px', true)
         : `<span class="overview-symbol" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>`;
@@ -173,7 +178,12 @@
         </div>`;
       const root = element.querySelector('[data-hand-viewer]');
       demoViewer = window.NewLifeHandViewer?.(root);
-      if (!demoViewer) root.insertAdjacentHTML('beforeend', '<p class="viewer-status">Visor no disponible. Usa la imagen para continuar.</p>');
+      if (!demoViewer) {
+        root.classList.add('demo-fallback');
+        root.insertAdjacentHTML('beforeend', `<figure class="viewer-preview">
+          ${renderDiagram(forearmPreview)}<figcaption>${escape(forearmPreview.caption)}</figcaption></figure>
+          <p class="viewer-status">Visor no disponible. Usa la imagen de cada referencia para continuar.</p>`);
+      }
     } else if (slide.image || slide.diagram) {
       const visual = slide.diagram
         ? `${renderDiagram(slide.diagram)}<figcaption>${escape(slide.diagram.caption)}</figcaption>`

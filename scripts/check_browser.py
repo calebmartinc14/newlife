@@ -89,10 +89,13 @@ def check_interactions(browser, url, screenshots):
         image.scroll_into_view_if_needed()
         expect(image).to_have_js_property("complete", True)
         assert image.evaluate("image => image.naturalWidth > 0 && image.currentSrc.endsWith('.webp')")
-    assert not any(request.endswith(".png") for request in requests), "Unexpected PNG transfer"
-    for diagram, width in zip(page.locator("#producto .concept-visual img").all(), (600, 720), strict=True):
+    preview_files = {"hand-preview.png", "hand-separated.png", "forearm-preview.png"}
+    assert all(request.rsplit("/", 1)[-1] in preview_files
+               for request in requests if request.endswith(".png")), "Unexpected PNG transfer"
+    assert not any(request.endswith("-model.json") for request in requests), "3D mesh loaded before opening"
+    for diagram in page.locator("#producto .concept-visual img").all():
         diagram.scroll_into_view_if_needed()
-        expect(diagram).to_have_js_property("naturalWidth", width)
+        expect(diagram).to_have_js_property("naturalWidth", 720)
     page.locator('.actions a[href="#guion"]').click()
     expect(page.locator("#guion-title")).to_be_in_viewport()
     question = page.locator("#guion summary").first
@@ -217,7 +220,7 @@ def check_interactions(browser, url, screenshots):
                     assert image_box["y"] < intro_box["y"], "Photo is buried below slide text"
                 image.scroll_into_view_if_needed()
                 expect(image).to_have_js_property("complete", True)
-                extension = ".svg" if i == 0 else ".webp"
+                extension = ".png" if i == 0 else ".webp"
                 assert image.evaluate("(el, ext) => el.naturalWidth > 0 && el.currentSrc.endsWith(ext)", extension)
                 check_photo_frame(slide.locator("figure"), ratio=4 / 3 if i == 0 else 1.5)
         page.locator("#deck-overview-toggle").click()
@@ -227,7 +230,7 @@ def check_interactions(browser, url, screenshots):
         for image in page.locator(".overview-card img").all():
             image.scroll_into_view_if_needed()
             expect(image).to_have_js_property("complete", True)
-            assert image.evaluate("el => el.naturalWidth > 0 && el.currentSrc.endsWith(el.classList.contains('concept-image') ? '.svg' : '.webp')")
+            assert image.evaluate("el => el.naturalWidth > 0 && el.currentSrc.endsWith(el.classList.contains('concept-image') ? '.png' : '.webp')")
             box = image.bounding_box()
             assert abs(box["width"] / box["height"] - 1.5) < 0.015, "Thumbnail is cropped"
         if screenshots and width in (1440, 375):
@@ -286,7 +289,15 @@ def check_interactions(browser, url, screenshots):
 
 
 def check_viewer(browser, url, screenshots):
+    retain_pixels = """(() => {
+      const getContext = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function(type, options) {
+        if (type === 'webgl') options = {...options, preserveDrawingBuffer: true};
+        return getContext.call(this, type, options);
+      };
+    })()"""
     context = browser.new_context(viewport={"width": 1280, "height": 720}, reduced_motion="reduce")
+    context.add_init_script(retain_pixels)
     context.route("https://fonts.**/*", lambda route: route.abort())
     page = context.new_page()
     page.goto(url)
@@ -305,7 +316,12 @@ def check_viewer(browser, url, screenshots):
     start = pixels()
     settle_layout(page)
     assert pixels() == start, "Demo rotates without being started"
-    assert canvas.evaluate("el => el.getContext('2d').getImageData(0, 0, el.width, el.height).data.some((v, i) => i % 4 === 3 && v > 0)")
+    assert canvas.evaluate("""el => {
+      const gl = el.getContext('webgl');
+      const pixels = new Uint8Array(el.width * el.height * 4);
+      gl.readPixels(0, 0, el.width, el.height, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+      return pixels.some((channel, i) => i % 4 === 3 && channel > 0);
+    }"""), "WebGL rendered an empty model"
     box = canvas.bounding_box()
     x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
     page.mouse.move(x, y)
@@ -338,12 +354,34 @@ def check_viewer(browser, url, screenshots):
     page.locator("#deck-next").click()
     page.locator("#deck-prev").click()
     expect(spin).to_have_attribute("aria-pressed", "false")
+    hand = pixels()
+    demo.get_by_role("button", name="Separar soporte").click()
+    separated = pixels()
+    assert separated != hand, "Cuff did not separate from the hand"
+    demo.get_by_role("button", name="v02 · Más holgura").click()
+    expect(demo.get_by_role("button", name="v02 · Más holgura")).to_have_attribute("aria-pressed", "true")
+    assert pixels() not in (hand, separated), "Cuff revision did not render"
+    demo.get_by_role("button", name="B · Antebrazo AF-01").click()
+    expect(canvas).to_be_visible()
+    expect(canvas).to_have_attribute("aria-label", "Modelo 3D: Antebrazo AF-01")
+    forearm = pixels()
+    assert forearm != hand, "Catalog selector did not load the forearm"
+    demo.get_by_role("button", name="Separar módulo").click()
+    exploded = pixels()
+    assert exploded != forearm, "Forearm module did not separate"
+    demo.get_by_role("button", name="Colocar recambio").click()
+    assert pixels() not in (forearm, exploded), "Forearm replacement did not render"
+    demo.get_by_role("button", name="AF-01 · Montado").click()
+    assert pixels() == forearm, "Returning to the assembled forearm did not restore the mesh"
+    if screenshots:
+        page.screenshot(path=str(screenshots / "newlife-forearm-desktop.png"))
     canvas.focus()
     page.keyboard.press("Escape")
     expect(page.locator("#presentation")).to_be_hidden()
     context.close()
 
     context = browser.new_context(viewport={"width": 375, "height": 812}, is_mobile=True, has_touch=True, reduced_motion="reduce")
+    context.add_init_script(retain_pixels)
     context.route("https://fonts.**/*", lambda route: route.abort())
     page = context.new_page()
     page.goto(url)
@@ -351,6 +389,7 @@ def check_viewer(browser, url, screenshots):
     page.locator("#deck-select").select_option("3")
     canvas = page.locator("#slide-4 canvas")
     expect(canvas).to_be_visible()
+    expect(page.get_by_role("button", name="v02 · Más holgura")).to_be_in_viewport(ratio=1)
     settle_layout(page)
     if screenshots:
         page.screenshot(path=str(screenshots / "newlife-demo-mobile.png"))
@@ -371,23 +410,28 @@ def check_viewer(browser, url, screenshots):
     expect(page.locator("#deck-select")).to_have_value("3")
     no_overflow(page)
     context.close()
-    print("PASS: 3D viewer mouse, touch drag, pinch, keyboard, rotation, pause, reset, and deck isolation")
+    print("PASS: both 3D workflows, mouse, touch drag, pinch, keyboard, rotation, pause, reset, and deck isolation")
 
-    for blocked in ("hand-model.json", "hand-viewer.js"):
+    for blocked in ("hand-model.json", "forearm-model.json", "hand-viewer.js", "webgl"):
         context = browser.new_context()
-        context.route(f"**/{blocked}", lambda route: route.abort())
+        if blocked == "webgl":
+            context.add_init_script("HTMLCanvasElement.prototype.getContext = () => null")
+        else:
+            context.route(f"**/{blocked}", lambda route: route.abort())
         page = context.new_page()
         page.goto(url)
         page.locator("[data-present]").first.click()
         page.locator("#deck-select").select_option("3")
-        fallback = page.locator("#slide-4 .viewer-preview img")
+        if blocked == "forearm-model.json":
+            page.get_by_role("button", name="B · Antebrazo AF-01").click()
+        fallback = page.locator("#slide-4 .viewer-preview img").first
         expect(fallback).to_be_visible()
         expect(fallback).to_have_js_property("naturalWidth", 720)
         expect(page.locator("#slide-4 .viewer-status")).to_contain_text("Usa la imagen")
         page.locator("#deck-next").click()
         expect(page.locator("#deck-select")).to_have_value("4")
         context.close()
-    print("PASS: 3D slide fallback if the mesh or viewer does not load")
+    print("PASS: 3D slide fallbacks for both meshes, the viewer script, and WebGL")
 
 
 def main():
@@ -401,7 +445,7 @@ def main():
     thread.start()
     try:
         with sync_playwright() as playwright:
-            browser = playwright.chromium.launch()
+            browser = playwright.chromium.launch(args=["--enable-unsafe-swiftshader"])
             url = f"http://127.0.0.1:{server.server_port}/dist/"
             check_fallback(browser, url, javascript=False)
             check_fallback(browser, url, blocked="presentation.js")

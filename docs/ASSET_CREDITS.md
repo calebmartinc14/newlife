@@ -43,11 +43,40 @@ The full-size WebP pair is 48.5% smaller than the JPEG pair; the 640-pixel pair 
 
 `python scripts/optimize_images.py` regenerates WebP variants from the JPEG working masters. Add `--download` to re-import the two verified source files before generating the variants. This checks the original checksums and resizes the photos without changing their attribution or license terms. The website's **Fuentes → Fotografías** section and the slide captions also provide credits and source/license links.
 
-## Original project diagrams and 3D demo
+## Original project diagrams
 
 `dist/assets/esquema-newlife.svg` is an original vector illustration created for the class presentation. Its exploded conceptual view distinguishes the made-to-measure area, removable shell, and replacement shell. It is not a technical drawing or a photograph of an existing product.
 
-`dist/assets/forearm-catalog.svg` illustrates the fictional AF-01 catalog reference and a separable terminal module. The original demonstration hand mesh (`dist/assets/hand-model.json`) and its static preview (`dist/assets/hand-preview.svg`) are generated together by `python scripts/build_hand_model.py`. They illustrate the concept and are not manufacturing or fitting files.
+`dist/assets/forearm-catalog.svg` is the earlier diagram of the fictional AF-01 catalog reference.
+
+## 3D reference models
+
+| Demo | Source | Browser adaptation |
+| --- | --- | --- |
+| Hand | [Raptor Reloaded](https://github.com/e-nable/RaptorReloaded/tree/19e2828b20a4c4ea94fd192bbf589dabfa68d408), e-NABLE Community; BSD 2-Clause | Tessellated the assembled STEP model and grouped the wrist cuff for separation. The v02 control changes the cuff width visually while retaining the wrist mount. |
+| Forearm | [Kwawu 4.0, Socket Version](https://github.com/jacquin-buchanan/kwawu4/tree/7e493af89e93820512c9eb62b0ea0ce6e6f8f0c1), Jacquin Buchanan | Rendered the upper and lower socket sections using the source defaults. AF-01 is a fictional catalog ID; the demo reuses the same distal mesh in a different color to represent a compatible replacement. |
+
+The Kwawu source header declares Creative Commons Attribution–ShareAlike without a version; the repository also supplies an MIT notice. The browser adaptation is distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The [public asset credits](../dist/assets/prosthesis-credits.txt) include the upstream notices. Both adaptations use display coordinates, materials, and illustrative transformations; they are not manufacturing, fitting, or validated clinical designs.
+
+### Regeneration
+
+Check out the revisions linked above. Inside the Kwawu checkout, export the two sections in their shared coordinate system with OpenSCAD:
+
+```sh
+openscad -o upper.stl -D 'Part="Upper Arm"' 'Kwawu 4.0- Socket.scad'
+openscad -o lower.stl -D 'Part="Lower Arm"' 'Kwawu 4.0- Socket.scad'
+```
+
+In the NewLife checkout, use a Python environment with `cadquery-ocp-novtk==8.0.1.1.0`, `trimesh==5.2.2`, `numpy`, `scipy`, and the Playwright Chromium tooling from the README:
+
+```sh
+python scripts/build_prosthesis_models.py \
+  "/path/to/RaptorReloaded/CAD source files/raptor_reloaded_full_assembly.stp" \
+  /path/to/kwawu4/upper.stl /path/to/kwawu4/lower.stl
+python scripts/render_prosthesis_previews.py
+```
+
+Commit each display mesh and its regenerated PNG together.
 
 ## Earlier conceptual artwork
 

@@ -10,7 +10,7 @@ The proposed AI, IoT, cloud, and manufacturing services are project concepts. Th
 - Presentation mode with slide selection, arrow-key navigation, touch gestures, and optional fullscreen.
 - A visual **Vista general** overview with nine selectable slide cards and four previews (two reference photos and two model views).
 - The page and deck answer four questions about the problem, the proposals, digital workflows, and validation, closing with a request for a pilot partner. The **Guion de defensa** includes a seven-minute run of show and sample answers to investor-style questions.
-- The 3D hand can be rotated and zoomed with a mouse, touch, keyboard, or on-screen controls. The mesh loads on demand and a static image remains available if the viewer cannot load.
+- The live 3D demo uses geometry from two credited prosthesis designs: the Raptor Reloaded hand and the Kwawu 4.0 forearm socket. Switch between them, separate and revise the wrist cuff, or remove and replace the forearm module. Rotation and zoom work with mouse, touch, keyboard, or on-screen controls, with static previews as a fallback.
 - Presentation focus management, live slide announcements, and reduced-motion styles.
 - Responsive WebP photographs with JPEG fallbacks; slide images render on first visit.
 - Proportionate photo and diagram frames with separate captions; mobile slides show visuals immediately below their headings.
@@ -53,7 +53,7 @@ Click **Presentar** or **Presentar el proyecto** to start from the cover. **Vist
 
 Fullscreen depends on browser support. A browser may consume the first Escape press to leave fullscreen.
 
-On the page, choose **Abrir visor 3D** to load the model. The same viewer loads automatically on slide 4. With the model focused, use the arrow keys to rotate or tilt, `+`/`−` to zoom, and `0` to reset. Dragging or pinching over the model in the presentation does not advance the slide.
+On the page, choose **Abrir visor 3D**. The same WebGL viewer loads automatically on slide 4. For the hand, choose **Separar soporte** then **v02 · Más holgura**. For **Antebrazo AF-01**, choose **Separar módulo** then **Colocar recambio**. These changes illustrate the two academic workflows using external reference geometry. With the model focused, use the arrow keys to rotate or tilt, `+`/`−` to zoom, and `0` to reset the camera. Dragging or pinching over the model in the presentation does not advance the slide.
 
 ## Repository layout
 
@@ -62,13 +62,13 @@ newlife-site/
 ├── .github/workflows/     # Automated checks and manual Pages deployment
 ├── .openai/hosting.json   # Existing project-specific hosting configuration
 ├── dist/                 # Editable website and deployment root
-│   ├── assets/           # Reference photos, diagrams, 3D mesh, and sharing preview
+│   ├── assets/           # Reference photos, diagrams, 3D meshes, and sharing preview
 │   ├── index.html        # Page content, references, and presentation shell
 │   ├── site.css          # Theme, page layout, navigation, and illustrations
 │   ├── site.js           # Navigation, scroll status, and optional reveal effects
 │   ├── presentation.css  # Presentation-only styles
 │   ├── presentation.js   # Slide content and presentation behavior
-│   └── hand-viewer.js    # Canvas renderer and interactive view controls
+│   └── hand-viewer.js    # WebGL renderer and controls for both models
 ├── docs/                 # Project review and asset credits
 ├── scripts/              # Static/browser checks and optional image optimization
 └── CONTRIBUTING.md
@@ -98,7 +98,7 @@ python -m playwright install chromium
 python scripts/check_browser.py
 ```
 
-The browser check starts and stops its own local preview server. It covers disabled/failed JavaScript, responsive navigation, WebP selection, photo layout, all nine slides at desktop and mobile sizes, overview navigation, keyboard controls, focus, fullscreen, and swipes. It also checks 3D rotation, zoom, pause, reset, and fallback when the script or mesh fails to load. It blocks remote font requests to exercise the system-font fallback. Use `--screenshots EXISTING_DIRECTORY` to save page, slide, overview, and demo screenshots.
+The browser check starts and stops its own local preview server. It covers disabled/failed JavaScript, responsive navigation, WebP selection, photo layout, all nine slides at desktop and mobile sizes, overview navigation, keyboard controls, focus, fullscreen, and swipes. It also checks 3D rotation, zoom, pause, reset, both model workflows, and fallbacks when WebGL, the script, or a mesh is unavailable. It blocks remote font requests to exercise the system-font fallback. Use `--screenshots EXISTING_DIRECTORY` to save page, slide, overview, and demo screenshots.
 
 GitHub Actions runs static, browser, and Chromium axe-core accessibility/reflow checks on pushes and pull requests. See [CONTRIBUTING.md](CONTRIBUTING.md) for the optional accessibility tooling, Firefox/WebKit commands, and additional manual checks. The latest review is in [ACCESSIBILITY_REVIEW.md](docs/ACCESSIBILITY_REVIEW.md).
 
@@ -115,7 +115,7 @@ This produces 640, 1024, and 1536-pixel-wide WebP copies. The current full-size 
 
 To re-import the original licensed photographs and regenerate all variants, run `python scripts/optimize_images.py --download`. The import verifies source checksums and creates the 1536×1024 JPEG working masters. See [asset credits](docs/ASSET_CREDITS.md) for photo context, sources, licenses, and modification details.
 
-Run `python scripts/build_hand_model.py` after editing the original demo geometry to regenerate both `hand-model.json` and `hand-preview.svg`. Commit both assets together.
+See [3D asset credits and regeneration](docs/ASSET_CREDITS.md#3d-reference-models) for the pinned CAD sources and the optional commands to regenerate the two display meshes and previews. The deployed site does not need those modeling tools.
 
 ## GitHub repository
 
