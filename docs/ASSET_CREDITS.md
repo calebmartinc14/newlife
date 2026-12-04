@@ -1,5 +1,12 @@
 # Asset notes
 
+## Reference gallery after the 3D demo
+
+These two JPEGs were supplied for use as visual references on the page and on slide 5:
+
+- `dist/assets/reference-prosthetic-hands.jpg`: prosthetic hands and forearms laid out side by side.
+- `dist/assets/reference-wrist-orthosis.jpg`: a wrist and forearm orthosis being worn.
+
 ## Real-world reference photographs
 
 The website and slides use real photographs of independent prosthetics initiatives. The people, organizations, and devices pictured are not NewLife clients, collaborators, or products. These photos were retrieved and their source pages reviewed on 2026-11-17.

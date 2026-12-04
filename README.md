@@ -1,6 +1,6 @@
 # NewLife 3D
 
-A Spanish-language academic concept website about two prosthesis proposals in Granada: a made-to-measure hand and a catalog forearm. It includes a scrolling website, an interactive 3D demonstration, and an integrated **9-slide presentation**.
+A Spanish-language academic concept website about two prosthesis proposals in Granada: a made-to-measure hand and a catalog forearm. It includes a scrolling website, an interactive 3D demonstration, and an integrated **10-slide presentation**.
 
 The proposed AI, IoT, cloud, and manufacturing services are project concepts. The implemented software is the website and its presentation interface. Real photographs show independent prosthetics initiatives, with source and license credits; they do not depict NewLife clients or products.
 
@@ -8,7 +8,7 @@ The proposed AI, IoT, cloud, and manufacturing services are project concepts. Th
 
 - Responsive sections covering the idea, product, process, enabling technologies, sustainability, market, and future research.
 - Presentation mode with slide selection, arrow-key navigation, touch gestures, and optional fullscreen.
-- A visual **Vista general** overview with nine selectable slide cards and four previews (two reference photos and two model views).
+- A visual **Vista general** overview with ten selectable slide cards and five previews. Slide 5 shows two reference photographs, also visible below the interactive demo on the page.
 - The page and deck answer four questions about the problem, the proposals, digital workflows, and validation, closing with a request for a pilot partner. The **Guion de defensa** includes a seven-minute run of show and sample answers to investor-style questions.
 - The live 3D demo uses geometry from two credited prosthesis designs: the Raptor Reloaded hand and the Kwawu 4.0 forearm socket. Switch between them, separate and revise the wrist cuff, or remove and replace the forearm module. Rotation and zoom work with mouse, touch, keyboard, or on-screen controls, with static previews as a fallback.
 - Presentation focus management, live slide announcements, and reduced-motion styles.
@@ -43,7 +43,7 @@ Click **Presentar** or **Presentar el proyecto** to start from the cover. **Vist
 | Arrow keys / Page Up / Page Down in slide view | Previous or next slide |
 | Home / End in slide view | First or last slide |
 | Slide selector | Jump to a slide |
-| Vista general | Show all nine slide cards and select any slide |
+| Vista general | Show all ten slide cards and select any slide |
 | Arrow keys / Home / End on overview cards | Move focus between cards |
 | Enter on an overview card | Open that slide |
 | Volver / Esc in the overview | Resume the current slide |
@@ -98,7 +98,7 @@ python -m playwright install chromium
 python scripts/check_browser.py
 ```
 
-The browser check starts and stops its own local preview server. It covers disabled/failed JavaScript, responsive navigation, WebP selection, photo layout, all nine slides at desktop and mobile sizes, overview navigation, keyboard controls, focus, fullscreen, and swipes. It also checks 3D rotation, zoom, pause, reset, both model workflows, and fallbacks when WebGL, the script, or a mesh is unavailable. It blocks remote font requests to exercise the system-font fallback. Use `--screenshots EXISTING_DIRECTORY` to save page, slide, overview, and demo screenshots.
+The browser check starts and stops its own local preview server. It covers disabled/failed JavaScript, responsive navigation, WebP selection, photo layout, all ten slides at desktop and mobile sizes, overview navigation, keyboard controls, focus, fullscreen, and swipes. It also checks 3D rotation, zoom, pause, reset, both model workflows, and fallbacks when WebGL, the script, or a mesh is unavailable. It blocks remote font requests to exercise the system-font fallback. Use `--screenshots EXISTING_DIRECTORY` to save page, slide, overview, and demo screenshots.
 
 GitHub Actions runs static, browser, and Chromium axe-core accessibility/reflow checks on pushes and pull requests. See [CONTRIBUTING.md](CONTRIBUTING.md) for the optional accessibility tooling, Firefox/WebKit commands, and additional manual checks. The latest review is in [ACCESSIBILITY_REVIEW.md](docs/ACCESSIBILITY_REVIEW.md).
 

@@ -323,6 +323,10 @@ footer a { color: var(--cyan); text-decoration: underline; text-underline-offset
 .demo-layout { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); align-items: center; gap: clamp(20px, 5vw, 66px); }
 .demo-layout .section-head { margin: 0; }
 .reference-gallery { margin: 24px 0; }
+.demo-photos { margin-top: clamp(24px, 5vw, 60px); }
+.demo-photos h3 { font: 600 clamp(1.45rem, 2.65vw, 2.3rem)/1.15 "Space Grotesk", sans-serif; margin: 0 0 16px; }
+.demo-photo-gallery { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); gap: clamp(12px, 2vw, 20px); max-width: 960px; align-items: start; }
+.demo-photo-gallery img { object-fit: contain; }
 
 @media (max-width: 900px) {
   .hero .hero-grid, .demo-layout { grid-template-columns: minmax(0, 1fr); }
@@ -335,7 +339,7 @@ footer a { color: var(--cyan); text-decoration: underline; text-underline-offset
   .pitch-map a:nth-child(3) { border-radius: 0 0 0 11px; }
 }
 @media (max-width: 700px) {
-  .line-grid, .flow-grid, .reference-gallery { grid-template-columns: minmax(0, 1fr); }
+  .line-grid, .flow-grid, .reference-gallery, .demo-photo-gallery { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 420px) {
   .hero h1 { font-size: clamp(2.35rem, 10vw, 2.8rem); }

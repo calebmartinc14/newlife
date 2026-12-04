@@ -39,7 +39,7 @@ The checker runs WCAG-tagged axe rules on the page, menu, comparison, loaded 3D 
 
 - Check the layout on desktop, tablet, and a narrow mobile viewport; watch for horizontal overflow.
 - Open and close the mobile menu, follow each section link, and check the scroll progress indicator.
-- Open the presentation from each launch button and visit all nine slides.
+- Open the presentation from each launch button and visit all ten slides.
 - Open **Vista general** from the page and from the slide selector; use the photo cards, keyboard navigation, and Escape to return to a slide.
 - Check the slide selector, previous/next buttons, arrow keys, Home/End, and touch swipes where available.
 - Check fullscreen entry/exit, Escape, returning to a web section, and focus restoration.

@@ -15,7 +15,7 @@ from playwright.sync_api import expect, sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SLIDE_COUNT = 9
+SLIDE_COUNT = 10
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -171,7 +171,7 @@ def check_interactions(browser, url, screenshots):
     expect(page.locator("#deck-select")).to_be_disabled()
     expect(page.locator("#deck-navigation")).to_be_hidden()
     expect(page.locator(".overview-card")).to_have_count(SLIDE_COUNT)
-    expect(page.locator(".overview-card img")).to_have_count(4)
+    expect(page.locator(".overview-card img")).to_have_count(5)
     cards = page.locator(".overview-card")
     cards.first.focus()
     page.keyboard.press("ArrowRight")
@@ -223,6 +223,13 @@ def check_interactions(browser, url, screenshots):
                 extension = ".png" if i == 0 else ".webp"
                 assert image.evaluate("(el, ext) => el.naturalWidth > 0 && el.currentSrc.endsWith(ext)", extension)
                 check_photo_frame(slide.locator("figure"), ratio=4 / 3 if i == 0 else 1.5)
+            if i == 4:
+                for figure, (photo_width, photo_height) in zip(
+                    slide.locator(".demo-photo-gallery figure").all(), ((980, 560), (1200, 1600)), strict=True,
+                ):
+                    expect(figure.locator("img")).to_have_js_property("naturalWidth", photo_width)
+                    expect(figure.locator("img")).to_have_js_property("naturalHeight", photo_height)
+                    check_photo_frame(figure, ratio=photo_width / photo_height)
         page.locator("#deck-overview-toggle").click()
         overview = page.locator("#deck-overview")
         assert overview.evaluate("element => element.scrollWidth <= element.clientWidth"), "Overview overflows"
@@ -230,7 +237,7 @@ def check_interactions(browser, url, screenshots):
         for image in page.locator(".overview-card img").all():
             image.scroll_into_view_if_needed()
             expect(image).to_have_js_property("complete", True)
-            assert image.evaluate("el => el.naturalWidth > 0 && el.currentSrc.endsWith(el.classList.contains('concept-image') ? '.png' : '.webp')")
+            assert image.evaluate("el => el.naturalWidth > 0")
             box = image.bounding_box()
             assert abs(box["width"] / box["height"] - 1.5) < 0.015, "Thumbnail is cropped"
         if screenshots and width in (1440, 375):
@@ -251,6 +258,10 @@ def check_interactions(browser, url, screenshots):
         page.locator("#deck-select").select_option("0")
         page.screenshot(path=str(screenshots / "newlife-slide-mobile.png"))
     page.locator("#deck-select").select_option("4")
+    page.locator("#deck-source").click()
+    expect(page.locator("#referencias-3d")).to_be_focused()
+    page.locator("[data-present]").first.click()
+    page.locator("#deck-select").select_option("5")
     page.locator("#deck-source").click()
     expect(page.locator("#presentation")).to_be_hidden()
     expect(page.locator("#proceso")).to_be_focused()

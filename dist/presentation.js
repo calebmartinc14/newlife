@@ -38,6 +38,7 @@
       ['B / Antebrazo de catálogo', [['Quién encarga', 'Centro de salud u hospital.'], ['Qué se adapta', 'Referencia inicial con módulos reemplazables; ajuste profesional.'], ['Cómo se pide', 'Pedido digital por referencia y cantidad.'], ['Qué se cobraría', 'Unidades y recambios.']]],
     ], note:'Propuestas académicas. El profesional cualificado seleccionaría la configuración y haría el ajuste final.' },
     { section:'demo', label:'Demo 3D', kicker:'02 · Demo en directo · Referencias externas', title:'Revisa una pieza. <em>Sustituye un módulo.</em>', demo:true },
+    { section:'referencias-3d', label:'Fotografías de referencia', kicker:'02 · Referencias visuales', title:'Prótesis y órtesis <em>de referencia.</em>', gallery:true },
     { section:'proceso', label:'Proceso digital', kicker:'03 · ¿Qué aporta la digitalización?', title:'Una versión <em>o una referencia.</em>', columns:[
       ['A / Encargo personalizado', [['Medir y diseñar', 'El profesional toma medidas. El taller diseña en CAD y compara variantes con IA.'], ['Revisar y fabricar', 'Revisión en la nube e impresión 3D del prototipo.'], ['Evaluar', 'El banco IoT registra fuerza y ciclos. Si cambia el ajuste, se prueba el soporte v02.']]],
       ['B / Pedido de catálogo', [['Seleccionar y pedir', 'El profesional elige una referencia. El centro pide en el catálogo en la nube.'], ['Entregar y ajustar', 'NewLife registra el envío. El profesional realiza el ajuste final.'], ['Reponer', 'El centro pide el módulo compatible; NewLife registra el recambio.']]],
@@ -95,6 +96,7 @@
     <a href="${photo.licenseUrl}" target="_blank" rel="noopener noreferrer">${escape(photo.license)}</a>`;
   const renderDiagram = (diagram, preview = false) => `<img class="concept-image" src="${diagram.src}"
     width="720" height="540" alt="${preview ? '' : escape(diagram.alt)}" ${preview ? 'loading="lazy"' : ''} decoding="async">`;
+  const demoPhotoGallery = document.querySelector('#referencias-3d .demo-photo-gallery');
 
   // Create only lightweight slide containers at startup. Images and content are
   // rendered when a slide is first visited, rather than during page loading.
@@ -114,6 +116,7 @@
 
   function renderOverview() {
     if (overviewGrid.childElementCount) return;
+    document.getElementById('overview-kicker').textContent = `NewLife 3D · ${slides.length} diapositivas`;
     const photos = { idea: assets.hand, mercado: assets.workshop };
     slides.forEach((slide, i) => {
       const item = document.createElement('li');
@@ -130,6 +133,12 @@
       button.innerHTML = `<span class="overview-preview">${preview}</span>
         <span class="overview-card-copy"><span class="overview-number">${String(i + 1).padStart(2, '0')}</span>
         <span class="overview-label">${escape(slide.label)}</span></span>`;
+      if (slide.gallery) {
+        const thumbnail = demoPhotoGallery.querySelector('img').cloneNode();
+        thumbnail.classList.add('concept-image');
+        thumbnail.alt = '';
+        button.querySelector('.overview-preview').replaceChildren(thumbnail);
+      }
       button.addEventListener('click', () => show(i));
       item.append(button);
       overviewGrid.append(item);
@@ -184,6 +193,11 @@
           ${renderDiagram(forearmPreview)}<figcaption>${escape(forearmPreview.caption)}</figcaption></figure>
           <p class="viewer-status">Visor no disponible. Usa la imagen de cada referencia para continuar.</p>`);
       }
+    } else if (slide.gallery) {
+      const gallery = demoPhotoGallery.cloneNode(true);
+      gallery.querySelectorAll('img').forEach(image => { image.loading = 'eager'; });
+      element.innerHTML = heading;
+      element.append(gallery);
     } else if (slide.image || slide.diagram) {
       const visual = slide.diagram
         ? `${renderDiagram(slide.diagram)}<figcaption>${escape(slide.diagram.caption)}</figcaption>`
